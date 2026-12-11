@@ -1,6 +1,6 @@
 import React from 'react';
 import { BsGithub, BsLinkedin, BsMailbox, BsFile } from 'react-icons/bs';
-/*import { images } from '../../constants';*/
+import { images } from '../constants';
 /*import { FaFacebookF } from 'react-icons/fa';*/
 
 const SocialMedia = () => (
@@ -15,7 +15,7 @@ const SocialMedia = () => (
     <a href="https://www.linkedin.com/in/andr%C3%A9-mayala/" target="_blank" rel="noopener noreferrer"><BsLinkedin /></a>
     </div>
     <div>
-    <a href="../../assets/Andre_Mayala.pdf" download="Andre_Mayala" target="_blank" rel="noopener noreferrer"><BsFile /></a>
+    <a href={images.Andre_Mayala} download="Andre_Mayala" target="_blank" rel="noopener noreferrer"><BsFile /></a>
 </div>
   </div>
 );

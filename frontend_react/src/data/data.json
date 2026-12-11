@@ -1,0 +1,195 @@
+{
+  "works": [
+    {
+      "title": "Jobteaser",
+      "description": "Job application site with Node, React and MySQL",
+      "tags": [
+        "Node.JS",
+        "React.JS",
+        "All"
+      ],
+      "codeLink": "https://github.com/EpitechMscProPromo2026/T-JAV-501-PAR_28.git",
+      "imgUrl": "/images/e8fe92692e9c0c5f13c18c953c6bba1db4a1fd02.png"
+    },
+    {
+      "title": "Tower defence",
+      "description": "2D game using Java",
+      "tags": [
+        "Java",
+        "All"
+      ],
+      "codeLink": "https://github.com/EpitechMscProPromo2026/T-JAV-501-PAR_28.git",
+      "imgUrl": "/images/defec86b258302fbbba0d2e6819bb32062eaa04e-crop.png"
+    },
+    {
+      "title": "Portfolio",
+      "description": "My portfolio using SCSS and React",
+      "tags": [
+        "Node.JS",
+        "All"
+      ],
+      "imgUrl": "/images/90d71de50f2c6659156500e7a4d76a618e1fcd63.png"
+    }
+  ],
+  "skills": [
+    {
+      "name": "SCSS",
+      "bgColor": "#edf2f8",
+      "icon": "/images/2825d163301127c72b6121baebb5e570689596e5.png"
+    },
+    {
+      "name": "HTML",
+      "bgColor": "#edf2f8",
+      "icon": "/images/31f11147f89dbd855a9b948e2ce643ea2f41c0a9.png"
+    },
+    {
+      "name": "JAVA",
+      "bgColor": "#edf2f8",
+      "icon": "/images/ebeb4b1bb8bc40f6fe90dd6ba9103add876df602.png"
+    },
+    {
+      "name": "CSS",
+      "bgColor": "#edf2f8",
+      "icon": "/images/107574d887f1c07c9fbea0704de7f293e244a8f3.png"
+    },
+    {
+      "name": "MySQL",
+      "bgColor": "#edf2f8",
+      "icon": "/images/782de7b56b7126518a6292caeb7321fbd8963324.png"
+    },
+    {
+      "name": "Node.JS",
+      "bgColor": "#edf2f8",
+      "icon": "/images/d8c8025b1695a3f14f849b99afc71d917ef40813.png"
+    },
+    {
+      "name": "Python",
+      "bgColor": "#edf2f8",
+      "icon": "/images/aa1dc780814cb5c67190adc0b032bf0671309d9c.png"
+    },
+    {
+      "name": "React",
+      "bgColor": "#edf2f8",
+      "icon": "/images/34be54263e18fa2aea611c6b3b388b76e978e7d7.png"
+    },
+    {
+      "name": "TypeScript",
+      "bgColor": "#edf2f8",
+      "icon": "/images/64f3e20f8ad906d56dea96863b6db87fad6efb52.png"
+    },
+    {
+      "name": "JavaScript",
+      "bgColor": "#edf2f8",
+      "icon": "/images/66bbf9242b1ccffebb5d46f376f5036b527fad48.png"
+    },
+    {
+      "name": "PHP",
+      "bgColor": "#edf2f8",
+      "icon": "/images/d4e0a4528a1413b94c811650982cc5be7f384a00.png"
+    }
+  ],
+  "abouts": [
+    {
+      "title": "Chemist",
+      "description": "I used to be a chemical engineer; I went to the national school of science (ENCPB) and then, in parallel with my work, I took night classes at the national conservatory, also known as CNAM, to obtain my diploma.",
+      "imgUrl": "/images/293ff122a3fb7713843d86702f94cf8ead3663e4.png"
+    },
+    {
+      "title": "Cyber Security",
+      "description": "I like the idea of protecting data and securing crucial information, so I would like to master cyber security and systems architecture.",
+      "imgUrl": "/images/3d1eb69158bb5d4e32906d2980919efa3ffbbc86.png"
+    },
+    {
+      "title": "Fullstack Developer",
+      "description": "I like to work with both the back-end and front-end aspects of development. I would like to improve my developer skills, as it is one of the most important and fundamental aspects of an IT engineer.",
+      "imgUrl": "/images/b572de6716bffb14b3e24a2cfbe9cf09a1cb7367.png"
+    },
+    {
+      "title": "Apprentice Software Engineer and Application Developer at Epitech",
+      "description": "pédagogie par projet, web, DevOps, administration système, gestion de projet...",
+      "imgUrl": "/images/c388c307cafa50a2c958033b928d37014118b131.png"
+    }
+  ],
+  "experiences": [
+    {
+      "year": "2023",
+      "works": [
+        {
+          "name": "Apprentice Software Architect and Application Developer (Bac +5, RNCP7)",
+          "company": "Epitech",
+          "desc": "pédagogie par projet ; piscine web, java, administration système ; gestion de projet"
+        }
+      ]
+    },
+    {
+      "year": "2021",
+      "works": [
+        {
+          "name": "Quality tech",
+          "company": "Pharma&Beauty",
+          "desc": "After COVID, I returned to my field and worked in a cosmetics lab where I had to develop a good critical eye and mind."
+        }
+      ]
+    },
+    {
+      "year": "2022",
+      "works": [
+        {
+          "name": "Quality tech",
+          "company": "Curium pharma",
+          "desc": "Here I ran tests on medicinal radioactive tracer, so I had to be very meticulous."
+        }
+      ]
+    },
+    {
+      "year": "2020",
+      "works": [
+        {
+          "name": "Lab tech",
+          "company": "Biogroup",
+          "desc": "During the COVID pandemic I worked as a PCR analyst, which made me learn a lot about biology as I had to interpret the PCR tests I had run in order to determine the presence of the virus. It was a teamwork and rotating-shift job. Given the circumstances, there was a lot of work, so I got to learn how to work hard, fast and how to be precise to avoid contamination."
+        }
+      ]
+    },
+    {
+      "year": "2018",
+      "works": [
+        {
+          "name": "Quality tech",
+          "company": "PPG",
+          "desc": "At PPG I had the opportunity to formulate, control and improve aeronautical mastic sealant. I learned a lot about team working and organization as well as hard work, as I had to work by night and by day."
+        }
+      ]
+    },
+    {
+      "year": "2015",
+      "works": [
+        {
+          "name": "R&D tech",
+          "company": "La Martiniquaise",
+          "desc": "This was an internship I had during my studies as a chemist, where I could create spirits and run tests on them. I learned how to manage a project, to be autonomous and organized."
+        }
+      ]
+    },
+    {
+      "year": "2017",
+      "works": [
+        {
+          "name": "Lab tech",
+          "company": "Eurofins",
+          "desc": "For my first employment as a lab tech, I had to run tests on building materials, looking for asbestos. It was a short experience which allowed me to improve my meticulousness."
+        }
+      ]
+    },
+    {
+      "year": "2014",
+      "works": [
+        {
+          "name": "Scooper",
+          "company": "Häagen-Dazs",
+          "desc": "Working at Häagen-Dazs for a summer, I learned to work with clients, to handle my stress and to work under pressure. As it was my first job, I learned a lot about responsibilities, punctuality and working with others."
+        }
+      ]
+    }
+  ]
+}

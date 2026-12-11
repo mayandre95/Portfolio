@@ -1,26 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 
 import { AppWrap, MotionWrap} from '../../wrapper';
 import './About.scss';
-import { urlFor, client } from '../../client';
+import data from '../../data/data.json';
 
 //const abouts=[{title 'web development', description: 'I am a good developper.', imgUrl: ''},
 //{title 'web development', description: 'I am a good developper.', imgUrl: ''},
 //{title 'web development', description: 'I am a good developper.', imgUrl: ''},]   
 
 const About = () => {
-  const [abouts, setAbouts] = useState([]);
-
-//fetch real dynamic data from sanity
-
-  useEffect(() => {
-    const query = '*[_type == "abouts"]';
-
-    client.fetch(query).then((data) => {
-      setAbouts(data);
-    });
-  }, []);
+  const { abouts } = data;
 
   return (
     <>
@@ -35,7 +25,7 @@ const About = () => {
             className="app__profile-item"
             key={about.title + index}
           >
-            <img src={urlFor(about.imgUrl).url()} alt={about.title} />
+            <img src={about.imgUrl} alt={about.title} />
             <h2 className="bold-text" style={{ marginTop: 20 }}>{about.title}</h2>
             <p className="p-text" style={{ marginTop: 10 }}>{about.description}</p>
           </motion.div>
