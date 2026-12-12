@@ -31,108 +31,237 @@
       "imgUrl": "/images/90d71de50f2c6659156500e7a4d76a618e1fcd63.png"
     }
   ],
-  "skills": [
-    {
-      "name": "SCSS",
-      "bgColor": "#edf2f8",
-      "icon": "/images/2825d163301127c72b6121baebb5e570689596e5.png"
-    },
-    {
-      "name": "HTML",
-      "bgColor": "#edf2f8",
-      "icon": "/images/31f11147f89dbd855a9b948e2ce643ea2f41c0a9.png"
-    },
-    {
-      "name": "JAVA",
-      "bgColor": "#edf2f8",
-      "icon": "/images/ebeb4b1bb8bc40f6fe90dd6ba9103add876df602.png"
-    },
-    {
-      "name": "CSS",
-      "bgColor": "#edf2f8",
-      "icon": "/images/107574d887f1c07c9fbea0704de7f293e244a8f3.png"
-    },
-    {
-      "name": "MySQL",
-      "bgColor": "#edf2f8",
-      "icon": "/images/782de7b56b7126518a6292caeb7321fbd8963324.png"
-    },
-    {
-      "name": "Node.JS",
-      "bgColor": "#edf2f8",
-      "icon": "/images/d8c8025b1695a3f14f849b99afc71d917ef40813.png"
-    },
-    {
-      "name": "Python",
-      "bgColor": "#edf2f8",
-      "icon": "/images/aa1dc780814cb5c67190adc0b032bf0671309d9c.png"
-    },
-    {
-      "name": "React",
-      "bgColor": "#edf2f8",
-      "icon": "/images/34be54263e18fa2aea611c6b3b388b76e978e7d7.png"
-    },
-    {
-      "name": "TypeScript",
-      "bgColor": "#edf2f8",
-      "icon": "/images/64f3e20f8ad906d56dea96863b6db87fad6efb52.png"
-    },
-    {
-      "name": "JavaScript",
-      "bgColor": "#edf2f8",
-      "icon": "/images/66bbf9242b1ccffebb5d46f376f5036b527fad48.png"
-    },
-    {
-      "name": "PHP",
-      "bgColor": "#edf2f8",
-      "icon": "/images/d4e0a4528a1413b94c811650982cc5be7f384a00.png"
-    }
-  ],
+  "skills": {
+    "groups": [
+      {
+        "category": "Data",
+        "items": [
+          {
+            "name": "Python",
+            "icon": "/icons/python.svg"
+          },
+          {
+            "name": "PostgreSQL",
+            "icon": "/icons/postgresql.svg"
+          },
+          {
+            "name": "BigQuery",
+            "icon": "/icons/googlebigquery.svg"
+          }
+        ],
+        "more": [
+          {
+            "name": "MySQL",
+            "icon": "/icons/mysql.svg"
+          },
+          {
+            "name": "Pandas",
+            "icon": "/icons/pandas.svg"
+          },
+          {
+            "name": "NumPy",
+            "icon": "/icons/numpy.svg"
+          },
+          {
+            "name": "SQLAlchemy",
+            "icon": "/icons/sqlalchemy.svg"
+          }
+        ]
+      },
+      {
+        "category": "Pipelines & Big Data",
+        "items": [
+          {
+            "name": "Airflow",
+            "icon": "/icons/apacheairflow.svg"
+          },
+          {
+            "name": "dbt",
+            "short": "dbt"
+          },
+          {
+            "name": "Spark",
+            "icon": "/icons/apachespark.svg"
+          },
+          {
+            "name": "Databricks",
+            "icon": "/icons/databricks.svg"
+          }
+        ],
+        "more": [
+          {
+            "name": "Airbyte",
+            "icon": "/icons/airbyte.svg"
+          }
+        ]
+      },
+      {
+        "category": "BI",
+        "items": [
+          {
+            "name": "Metabase",
+            "icon": "/icons/metabase.svg"
+          }
+        ],
+        "more": [
+          {
+            "name": "Looker Studio",
+            "short": "LS"
+          }
+        ]
+      },
+      {
+        "category": "DevOps & Cloud",
+        "items": [
+          {
+            "name": "Docker",
+            "icon": "/icons/docker.svg"
+          },
+          {
+            "name": "Kubernetes",
+            "icon": "/icons/kubernetes.svg"
+          },
+          {
+            "name": "Terraform",
+            "icon": "/icons/terraform.svg"
+          },
+          {
+            "name": "AWS",
+            "short": "AWS"
+          }
+        ],
+        "more": [
+          {
+            "name": "Git",
+            "icon": "/icons/git.svg"
+          },
+          {
+            "name": "GitHub Actions",
+            "icon": "/icons/githubactions.svg"
+          },
+          {
+            "name": "Grafana",
+            "icon": "/icons/grafana.svg"
+          }
+        ]
+      },
+      {
+        "category": "Fullstack",
+        "items": [
+          {
+            "name": "FastAPI",
+            "icon": "/icons/fastapi.svg"
+          },
+          {
+            "name": "React",
+            "icon": "/icons/react.svg"
+          },
+          {
+            "name": "TypeScript",
+            "icon": "/icons/typescript.svg"
+          }
+        ],
+        "more": [
+          {
+            "name": "Django",
+            "icon": "/icons/django.svg"
+          },
+          {
+            "name": "JavaScript",
+            "icon": "/icons/javascript.svg"
+          },
+          {
+            "name": "Node.js",
+            "icon": "/icons/nodedotjs.svg"
+          }
+        ]
+      }
+    ],
+    "familiarWith": [
+      {
+        "name": "Kafka",
+        "icon": "/icons/apachekafka.svg"
+      },
+      {
+        "name": "Redis",
+        "icon": "/icons/redis.svg"
+      },
+      {
+        "name": "Mapbox",
+        "icon": "/icons/mapbox.svg"
+      },
+      {
+        "name": "PyTorch",
+        "icon": "/icons/pytorch.svg"
+      },
+      {
+        "name": "Scikit-learn",
+        "icon": "/icons/scikitlearn.svg"
+      },
+      {
+        "name": "spaCy",
+        "icon": "/icons/spacy.svg"
+      },
+      {
+        "name": "Java (Spring Boot)",
+        "icon": "/icons/springboot.svg"
+      },
+      {
+        "name": "Prometheus",
+        "icon": "/icons/prometheus.svg"
+      }
+    ]
+  },
   "abouts": [
     {
-      "title": "Chemist",
-      "description": "I used to be a chemical engineer; I went to the national school of science (ENCPB) and then, in parallel with my work, I took night classes at the national conservatory, also known as CNAM, to obtain my diploma.",
-      "imgUrl": "/images/293ff122a3fb7713843d86702f94cf8ead3663e4.png"
+      "title": "Data Engineer",
+      "description": "I enjoy designing the architecture around data and turning raw information into something reliable and ready to use. My quality control background makes me careful about data reliability, and I'm drawn to health and environmental challenges. Currently looking for a Data Engineer position.",
+      "imgUrl": "/images/data-engineering.jpg"
     },
     {
-      "title": "Cyber Security",
-      "description": "I like the idea of protecting data and securing crucial information, so I would like to master cyber security and systems architecture.",
-      "imgUrl": "/images/3d1eb69158bb5d4e32906d2980919efa3ffbbc86.png"
+      "title": "Software Architect & Application Developer (MSc), Epitech",
+      "description": "I graduated from Epitech with an MSc in Information Systems Architecture, specializing in Big Data and AI. Its project-based pedagogy started with an intense \"piscine\" covering code, project management and system administration.",
+      "imgUrl": "/images/epitech.jpg"
     },
     {
       "title": "Fullstack Developer",
-      "description": "I like to work with both the back-end and front-end aspects of development. I would like to improve my developer skills, as it is one of the most important and fundamental aspects of an IT engineer.",
+      "description": "Fullstack development is where I started in tech, and I loved it. I enjoy working on both front end and back end, and I keep building for the pleasure of it.",
       "imgUrl": "/images/b572de6716bffb14b3e24a2cfbe9cf09a1cb7367.png"
     },
     {
-      "title": "Apprentice Software Engineer and Application Developer at Epitech",
-      "description": "pédagogie par projet, web, DevOps, administration système, gestion de projet...",
-      "imgUrl": "/images/c388c307cafa50a2c958033b928d37014118b131.png"
+      "title": "Chemist",
+      "description": "I started my career as a chemical engineer, trained at the ENCPB national school of science. While working, I took night classes at CNAM to earn my diploma.",
+      "imgUrl": "/images/293ff122a3fb7713843d86702f94cf8ead3663e4.png"
     }
+  ],
+  "aboutMe": [
+    "Science has always been my starting point, and data is where I now apply it. I love the logical, hands-on side of the job: handling data, securing it, organizing it and making it usable. I'd like to put these skills to work in health or the environment, where good data can make a real difference.",
+    "I speak English and Spanish fluently, with intermediate Italian and Portuguese, and I love learning languages and discovering cultures, so I travel whenever I can. I'm a fan of fantasy novels, manga, anime and theatre, and I unwind with video games, from Zelda to Tekken, or a good meal with friends.",
+    "Feel free to get in touch if you'd like to talk data, science or a good restaurant recommendation."
   ],
   "experiences": [
     {
-      "year": "2023",
+      "period": "2024 – 2026",
       "works": [
         {
-          "name": "Apprentice Software Architect and Application Developer (Bac +5, RNCP7)",
+          "name": "Data Engineer & QA (Apprenticeship)",
+          "company": "Partoo",
+          "desc": "Built an automated pipeline from Jira, GitHub and Google Sheets into BigQuery (Airbyte, dbt), exposed in Metabase dashboards. Ensured data reliability through SQL deduplication, dbt tests, fixes to incorrect dashboard metrics and versioned technical documentation. QA: wrote ~60 Gherkin tests and caught ~40 bugs before release across 5–6 epics, with automation in Robot Framework and Playwright."
+        }
+      ]
+    },
+    {
+      "period": "2023 – 2026",
+      "works": [
+        {
+          "name": "MSc Software Architect & Application Developer (Bac +5, RNCP7), Big Data & AI specialization",
           "company": "Epitech",
-          "desc": "pédagogie par projet ; piscine web, java, administration système ; gestion de projet"
+          "desc": "Project-based learning; web and Java \"piscine\" bootcamps, system administration; project management."
         }
       ]
     },
     {
-      "year": "2021",
-      "works": [
-        {
-          "name": "Quality tech",
-          "company": "Pharma&Beauty",
-          "desc": "After COVID, I returned to my field and worked in a cosmetics lab where I had to develop a good critical eye and mind."
-        }
-      ]
-    },
-    {
-      "year": "2022",
+      "period": "2022",
       "works": [
         {
           "name": "Quality tech",
@@ -142,7 +271,17 @@
       ]
     },
     {
-      "year": "2020",
+      "period": "2021",
+      "works": [
+        {
+          "name": "Quality tech",
+          "company": "Pharma&Beauty",
+          "desc": "After COVID, I returned to my field and worked in a cosmetics lab where I had to develop a good critical eye and mind."
+        }
+      ]
+    },
+    {
+      "period": "2020",
       "works": [
         {
           "name": "Lab tech",
@@ -152,7 +291,7 @@
       ]
     },
     {
-      "year": "2018",
+      "period": "2018",
       "works": [
         {
           "name": "Quality tech",
@@ -162,17 +301,7 @@
       ]
     },
     {
-      "year": "2015",
-      "works": [
-        {
-          "name": "R&D tech",
-          "company": "La Martiniquaise",
-          "desc": "This was an internship I had during my studies as a chemist, where I could create spirits and run tests on them. I learned how to manage a project, to be autonomous and organized."
-        }
-      ]
-    },
-    {
-      "year": "2017",
+      "period": "2017",
       "works": [
         {
           "name": "Lab tech",
@@ -182,7 +311,17 @@
       ]
     },
     {
-      "year": "2014",
+      "period": "2015",
+      "works": [
+        {
+          "name": "R&D tech",
+          "company": "La Martiniquaise",
+          "desc": "This was an internship I had during my studies as a chemist, where I could create spirits and run tests on them. I learned how to manage a project, to be autonomous and organized."
+        }
+      ]
+    },
+    {
+      "period": "2014",
       "works": [
         {
           "name": "Scooper",

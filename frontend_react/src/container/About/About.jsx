@@ -10,11 +10,11 @@ import data from '../../data/data.json';
 //{title 'web development', description: 'I am a good developper.', imgUrl: ''},]   
 
 const About = () => {
-  const { abouts } = data;
+  const { abouts, aboutMe } = data;
 
   return (
     <>
-      <h2 className="head-text">I'm a former <span>Chemist</span> <br />future  <span>Software Architect Application Developer</span></h2>
+      <h2 className="head-text">I'm a former <span>Chemist</span>, currently <span>Data Engineer</span> <br />with an MSc <span>Software Architect &amp; Application Developer</span> from Epitech</h2>
 
       <div className="app__profiles">
         {abouts.map((about, index) => (
@@ -29,6 +29,13 @@ const About = () => {
             <h2 className="bold-text" style={{ marginTop: 20 }}>{about.title}</h2>
             <p className="p-text" style={{ marginTop: 10 }}>{about.description}</p>
           </motion.div>
+        ))}
+      </div>
+
+      <h2 className="head-text" style={{ marginTop: 40 }}>About <span>Me</span></h2>
+      <div style={{ maxWidth: 800, marginTop: 20 }}>
+        {aboutMe.map((paragraph) => (
+          <p className="p-text" style={{ marginTop: 15, textAlign: 'center' }} key={paragraph}>{paragraph}</p>
         ))}
       </div>
     </>
