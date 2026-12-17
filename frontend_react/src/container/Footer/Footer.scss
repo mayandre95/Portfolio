@@ -128,3 +128,13 @@
       margin: 1rem 0;
     }
   }
+
+.app__footer-cv {
+  margin-bottom: 1rem;
+  text-align: center;
+
+  a {
+    color: var(--secondary-color);
+    font-weight: 500;
+  }
+}

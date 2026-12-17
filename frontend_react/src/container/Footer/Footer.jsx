@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { images } from '../../constants';
+import { images, cv } from '../../constants';
 import { AppWrap, MotionWrap } from '../../wrapper';
 import './Footer.scss';
 
@@ -47,9 +47,12 @@ const Footer = () => {
         </div>
         <div className="app__footer-card">
           <img src={images.mobile} alt="phone" />
-          <a href="tel:+33 58330579" className="p-text">+33 658330579</a>
+          <a href="tel:+33658330579" className="p-text">+33 658330579</a>
         </div>
       </div>
+      <p className="p-text app__footer-cv">
+        Download my CV: <a href={cv.en} download>CV (EN)</a> · <a href={cv.fr} download>CV (FR)</a>
+      </p>
       {!isFormSubmitted ? (
         <div className="app__footer-form app__flex">
           <div className="app__flex">

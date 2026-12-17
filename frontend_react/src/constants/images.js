@@ -35,7 +35,6 @@ import logoAN from '../assets/logoAN.png';
 import develop_tec from '../assets/develop_tec.png';
 import circle1 from '../assets/circle1.svg';
 import circle2 from '../assets/circle2.png';
-import Andre_Mayala from '../assets/Andre_Mayala.pdf';
 
 import adidas from '../assets/adidas.png';
 import amazon from '../assets/amazon.png';
@@ -46,7 +45,6 @@ import skype from '../assets/skype.png';
 import spotify from '../assets/spotify.png';
 
 const images = {
-  Andre_Mayala,
   email,
   mobile,
   api,
