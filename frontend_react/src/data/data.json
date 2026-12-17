@@ -77,7 +77,7 @@
           },
           {
             "name": "dbt",
-            "short": "dbt"
+            "icon": "/icons/dbt.png"
           },
           {
             "name": "Spark",
@@ -106,7 +106,7 @@
         "more": [
           {
             "name": "Looker Studio",
-            "short": "LS"
+            "icon": "/icons/lookerstudio.png"
           }
         ]
       },
@@ -127,7 +127,7 @@
           },
           {
             "name": "AWS",
-            "short": "AWS"
+            "icon": "/icons/aws.png"
           }
         ],
         "more": [
