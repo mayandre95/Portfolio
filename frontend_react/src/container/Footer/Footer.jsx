@@ -8,15 +8,29 @@ const Footer = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' ,});
   const [isFormSubmitted, setIsFormSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const { name, email, message } = formData;
 
   const handleChangeInput = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
+    setError('');
   };
 
   const handleSubmit = () => {
+    if (loading) return;
+
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      setError('Please fill in your name, email and message.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+
+    setError('');
     setLoading(true);
 
     // Netlify Forms: the form is declared statically in public/index.html
@@ -32,7 +46,8 @@ const Footer = () => {
       })
       .catch((err) => {
         setLoading(false);
-        console.log(err);
+        setError('Something went wrong, your message was not sent. Please email me directly at andre.mayala@outlook.fr.');
+        console.error(err);
       });
   };
 
@@ -70,7 +85,10 @@ const Footer = () => {
               onChange={handleChangeInput}
             />
           </div>
-          <button type="button" className="p-text" onClick={handleSubmit}>{!loading ? 'Send Message' : 'Sending...'}</button>
+          <button type="button" className="p-text" onClick={handleSubmit} disabled={loading}>{!loading ? 'Send Message' : 'Sending...'}</button>
+          {error && (
+            <p className="p-text app__footer-error" role="alert">{error}</p>
+          )}
         </div>
       ) : (
         <div>
