@@ -1,15 +1,107 @@
 {
   "works": [
     {
-      "title": "Jobteaser",
-      "description": "Job application site with Node, React and MySQL",
+      "title": "ImmoMako",
+      "description": "Where to buy in France for your budget and priorities? 20 million rows of public data turned into a ranking of 19,000 communes.",
       "tags": [
-        "Node.JS",
-        "React.JS",
+        "Data Engineering",
         "All"
       ],
-      "codeLink": "https://github.com/EpitechMscProPromo2026/T-JAV-501-PAR_28.git",
-      "imgUrl": "/images/e8fe92692e9c0c5f13c18c953c6bba1db4a1fd02.png"
+      "projectLink": "https://immomako.vercel.app/",
+      "codeLink": "https://github.com/mayandre95/ImmoMako",
+      "imgUrl": "/images/immomako.png",
+      "details": [
+        {
+          "heading": "The problem",
+          "text": "Price per m² alone is not enough to choose where to buy. The other useful information exists, but it is scattered across several public bodies."
+        },
+        {
+          "heading": "The solution",
+          "text": "ImmoMako brings this data together by commune. Users enter their budget, set how much price, social mix, amenities and safety matter to them, and get their own ranking on a map."
+        },
+        {
+          "heading": "How it works",
+          "text": "Public sources → Python → PostgreSQL → dbt → API → app. Python loaders ingest open data (DVF property sales 2021–2025, income, Banque de France loan rates, amenities, crime statistics) into PostgreSQL. dbt transforms it in 39 models, and a NestJS API serves a Next.js map. Airflow schedules the updates and GitHub Actions tests every change."
+        },
+        {
+          "heading": "The challenge: houses counted twice",
+          "text": "In the sales data, a house appears once for each use of its land. Its floor area was added up several times, and its price per m² divided accordingly: 17% of house sales were affected. After the fix, the median price in rural communes went from €1,329 to €1,649 per m². An automated test now checks this case."
+        },
+        {
+          "heading": "Results",
+          "items": [
+            "20.4 million rows processed in about 15 minutes",
+            "34,920 communes covered, 19,083 ranked",
+            "200+ automated tests"
+          ]
+        },
+        {
+          "heading": "Limits and next steps",
+          "text": "Prices mix houses and flats, and some areas do not publish all the data. Next step: a detailed map of amenities."
+        },
+        {
+          "heading": "Try it",
+          "text": "Online version: lighter national database on Neon, API on Render, app on Vercel. Guest access, no sign-up. The first load can take up to a minute while the free server wakes up."
+        },
+        "Started as a group school project, which I then took over, fixed and finished on my own."
+      ],
+      "stack": [
+        "Python",
+        "SQL",
+        "dbt",
+        "PostgreSQL",
+        "Airflow",
+        "Docker",
+        "GitHub Actions",
+        "NestJS",
+        "Next.js"
+      ]
+    },
+    {
+      "title": "PokéMako",
+      "description": "Python ETL loading ~1,025 Pokémon from PokéAPI into PostgreSQL, served by a cached FastAPI API.",
+      "tags": [
+        "Data Engineering",
+        "All"
+      ],
+      "imgUrl": "/images/data-engineering.jpg",
+      "details": [
+        "Personal project, in progress.",
+        "A Python ETL loads ~1,025 Pokémon from PokéAPI into PostgreSQL, with automatic retries, idempotent upserts and schema migrations versioned with Alembic (SQLAlchemy).",
+        "A FastAPI API serves the data with a Redis cache. CI on GitHub Actions runs Ruff, pytest and SonarCloud."
+      ],
+      "stack": [
+        "Python",
+        "PostgreSQL",
+        "SQLAlchemy",
+        "Alembic",
+        "Redis",
+        "FastAPI",
+        "Docker",
+        "GitHub Actions"
+      ]
+    },
+    {
+      "title": "Real-time crypto analytics",
+      "description": "Streaming pipeline ingesting and processing continuous crypto data with Kafka and Spark.",
+      "tags": [
+        "Data Engineering",
+        "All"
+      ],
+      "imgUrl": "/images/epitech.jpg",
+      "details": [
+        "Epitech project, built in a team of 3.",
+        "Producer / consumer architecture with Kafka and Spark Streaming, ingesting and processing continuous crypto data streams.",
+        "Python services, a FastAPI back end and a React front end, all run with Docker."
+      ],
+      "stack": [
+        "Kafka",
+        "Spark Streaming",
+        "Python",
+        "FastAPI",
+        "React",
+        "Docker"
+      ]
     },
     {
       "title": "Tower defence",
