@@ -104,20 +104,10 @@
       ]
     },
     {
-      "title": "Tower defence",
-      "description": "2D game using Java",
-      "tags": [
-        "Java",
-        "All"
-      ],
-      "codeLink": "https://github.com/EpitechMscProPromo2026/T-JAV-501-PAR_28.git",
-      "imgUrl": "/images/defec86b258302fbbba0d2e6819bb32062eaa04e-crop.png"
-    },
-    {
       "title": "Portfolio",
       "description": "My portfolio using SCSS and React",
       "tags": [
-        "Node.JS",
+        "Fullstack",
         "All"
       ],
       "imgUrl": "/images/90d71de50f2c6659156500e7a4d76a618e1fcd63.png"

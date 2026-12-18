@@ -1,0 +1,5 @@
+# macOS Finder metadata
+.DS_Store
+
+# PDFs generated from cv/*.html (the published copies live in frontend_react/public/cv/)
+cv/*.pdf

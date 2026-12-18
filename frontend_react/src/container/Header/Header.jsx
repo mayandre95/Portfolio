@@ -59,9 +59,13 @@ const Header = () => (
       whileInView={scaleVariants.whileInView}
       className="app__header-circles"
     >
-      {[images.node, images.react, images.sass].map((circle, index) => (
-        <div className="circle-cmp app__flex" key={`circle-${index}`}>
-         <img src={circle} alt="profile_bg" />
+      {[
+        { src: '/icons/dbt.png', alt: 'dbt' },
+        { src: '/icons/python.svg', alt: 'Python' },
+        { src: '/icons/apacheairflow.svg', alt: 'Apache Airflow' },
+      ].map((circle) => (
+        <div className="circle-cmp app__flex" key={circle.alt}>
+          <img src={circle.src} alt={circle.alt} />
         </div>
       ))}
     </motion.div>
