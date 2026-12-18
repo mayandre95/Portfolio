@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>André Mayala – Data Engineer – CV</title>
+  <link rel="stylesheet" href="cv.css">
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>André Mayala</h1>
+    <div class="role">Data Engineer · Python, SQL, GCP / BigQuery, dbt, Airflow</div>
+    <div class="contact">
+      <span>Paris (75015)</span>
+      <span>06 58 33 05 79</span>
+      <span><a href="mailto:andre.mayala@outlook.fr">andre.mayala@outlook.fr</a></span>
+    </div>
+    <div class="contact">
+      <span><a href="https://www.linkedin.com/in/andr%C3%A9-mayala/">linkedin.com/in/andré-mayala</a></span>
+      <span><a href="https://github.com/mayandre95">github.com/mayandre95</a></span>
+      <span><a href="https://andre-mayala.netlify.app">andre-mayala.netlify.app</a></span>
+    </div>
+  </header>
+
+  <section>
+    <h2>Résumé</h2>
+    <p class="summary">Data engineer junior avec deux ans d'alternance chez Partoo (2024-2026) : pipelines ELT sur GCP / BigQuery avec Airbyte et dbt, Python et SQL, qualité et documentation des données. Six ans de contrôle qualité en laboratoire avant ma reconversion. Anglais et espagnol courants (C1). Disponible immédiatement.</p>
+  </section>
+
+  <section>
+    <h2>Expérience professionnelle</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Data Engineer et QA en alternance <span class="org">· Partoo, Paris</span></div>
+        <div class="date">2024 – 2026</div>
+      </div>
+      <ul>
+        <li>Conception et mise en production d'un pipeline ELT de Jira, GitHub et Google Sheets vers BigQuery (Airbyte ; dbt staging, intermediate, mart), exposé dans Metabase pour la QA et le produit.</li>
+        <li>Fiabilisation : dédoublonnage SQL des snapshots Jira (ROW_NUMBER par identifiant, plus récent conservé), jointures agrégées contre la multiplication de lignes, tests dbt (unique, not_null).</li>
+        <li>Diagnostic et correction de métriques de dashboard incorrectes (Metabase, Looker Studio) ; chiffrage d'un écart de couverture (89 des 112 bugs suivis dans Google Sheets absents du modèle) et documentation pour décision.</li>
+        <li>Rédaction de la spécification technique du projet (sources, métriques, modèles dbt, points ouverts) ; autorisations BigQuery inter-projets gérées avec Terraform.</li>
+        <li>QA : environ 60 tests rédigés en Gherkin et environ 40 bugs détectés avant mise en production sur 5 à 6 epics ; automatisation des tests avec Robot Framework et Playwright.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Technicien de laboratoire, contrôle qualité <span class="org">· Eurofins, PPG, Biogroup, Pharma&amp;Beauty, Curium</span></div>
+        <div class="date">2017 – 2023</div>
+      </div>
+      <ul>
+        <li>Contrôle qualité en laboratoires d'analyse et pharmaceutiques (matériaux de construction, mastics aéronautiques, tests PCR, cosmétiques, radiopharmaceutiques) : vérification, validation et traçabilité.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projets</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">ImmoMako <span class="org">· projet Epitech, repris et approfondi en projet personnel</span></div>
+        <div class="date">2026</div>
+      </div>
+      <div class="meta">Classement de 19 000 communes françaises selon le budget et les priorités de l'acheteur · <a href="https://github.com/mayandre95/ImmoMako">GitHub</a> · <a href="https://immomako.vercel.app/">Démo en ligne</a></div>
+      <ul>
+        <li>Ingestion : 20 millions de lignes de données publiques (DGFiP, INSEE, BCE…) chargées en Python, orchestrées par Airflow.</li>
+        <li>Modélisation : 39 modèles dbt documentés sur PostgreSQL, 200+ tests automatisés, CI/CD (GitHub Actions).</li>
+        <li>Qualité : erreur de surface touchant 17 % des ventes de maisons corrigée, puis couverte par un test unitaire.</li>
+        <li>Mise à disposition : API NestJS et carte Next.js, lancées en une commande avec Docker.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">PokéMako <span class="org">· projet personnel</span></div>
+        <div class="date">en cours</div>
+      </div>
+      <div class="meta">Python, PostgreSQL, SQLAlchemy, Alembic, Redis, FastAPI, Docker</div>
+      <ul>
+        <li>ETL Python de PokéAPI vers PostgreSQL (~1 025 Pokémon) : relances, upserts idempotents, migrations Alembic.</li>
+        <li>API FastAPI avec cache Redis ; CI GitHub Actions (Ruff, pytest, SonarCloud).</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Analyse temps réel de flux crypto <span class="org">· projet Epitech, en trinôme</span></div>
+      </div>
+      <div class="meta">Kafka, Spark Streaming, Python, FastAPI, React, Docker</div>
+      <ul>
+        <li>Architecture producer / consumer pour l'ingestion et le traitement de flux en continu.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Compétences</h2>
+    <dl class="skills">
+      <dt>Langages</dt><dd>Python (pandas, NumPy), SQL, TypeScript, JavaScript, Java</dd>
+      <dt>Data engineering</dt><dd>Airbyte, dbt, Airflow, BigQuery, PostgreSQL, SQLAlchemy, Alembic, Redis</dd>
+      <dt>Big data et BI</dt><dd>Spark, Kafka, Databricks, Metabase, Looker Studio</dd>
+      <dt>Cloud et DevOps</dt><dd>GCP, AWS, Docker, Kubernetes, Terraform, Helm, Git, GitHub Actions</dd>
+      <dt>Tests</dt><dd>pytest, Gherkin, Robot Framework, Playwright</dd>
+    </dl>
+  </section>
+
+  <section class="edu">
+    <h2>Formation</h2>
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">MSc Architecte logiciels et développeur d'applications (Bac +5, RNCP7), spé Data / IA <span class="org">· Epitech</span></div>
+        <div class="date">2023 – 2026</div>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Diplôme d'établissement Responsable en ingénierie d'étude et de production, option R&amp;D <span class="org">· CNAM</span></div>
+        <div class="date">2021</div>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">BTS Chimiste <span class="org">· ENCPB</span></div>
+        <div class="date">2017</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Langues et centres d'intérêt</h2>
+    <p>Anglais (C1), espagnol (C1), italien (B1), portugais (B1) · Voyages, romans de fantasy, manga, théâtre, jeux vidéo</p>
+  </section>
+
+</div>
+</body>
+</html>

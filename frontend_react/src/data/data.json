@@ -1,0 +1,416 @@
+{
+  "works": [
+    {
+      "title": "ImmoMako",
+      "description": "Where to buy in France for your budget and priorities? 20 million rows of public data turned into a ranking of 19,000 communes.",
+      "tags": [
+        "Data Engineering",
+        "All"
+      ],
+      "projectLink": "https://immomako.vercel.app/",
+      "codeLink": "https://github.com/mayandre95/ImmoMako",
+      "imgUrl": "/images/immomako.png",
+      "details": [
+        {
+          "heading": "The problem",
+          "text": "Price per m² alone is not enough to choose where to buy. The other useful information exists, but it is scattered across several public bodies."
+        },
+        {
+          "heading": "The solution",
+          "text": "ImmoMako brings this data together by commune. Users enter their budget, set how much price, social mix, amenities and safety matter to them, and get their own ranking on a map."
+        },
+        {
+          "heading": "How it works",
+          "text": "Public sources → Python → PostgreSQL → dbt → API → app. Python loaders ingest open data (DVF property sales 2021–2025, income, Banque de France loan rates, amenities, crime statistics) into PostgreSQL. dbt transforms it in 39 models, and a NestJS API serves a Next.js map. Airflow schedules the updates and GitHub Actions tests every change."
+        },
+        {
+          "heading": "The challenge: houses counted twice",
+          "text": "In the sales data, a house appears once for each use of its land. Its floor area was added up several times, and its price per m² divided accordingly: 17% of house sales were affected. After the fix, the median price in rural communes went from €1,329 to €1,649 per m². An automated test now checks this case."
+        },
+        {
+          "heading": "Results",
+          "items": [
+            "20.4 million rows processed in about 15 minutes",
+            "34,920 communes covered, 19,083 ranked",
+            "200+ automated tests"
+          ]
+        },
+        {
+          "heading": "Limits and next steps",
+          "text": "Prices mix houses and flats, and some areas do not publish all the data. Next step: a detailed map of amenities."
+        },
+        {
+          "heading": "Try it",
+          "text": "Online version: lighter national database on Neon, API on Render, app on Vercel. Guest access, no sign-up. The first load can take up to a minute while the free server wakes up."
+        },
+        "Started as a group school project, which I then took over, fixed and finished on my own."
+      ],
+      "stack": [
+        "Python",
+        "SQL",
+        "dbt",
+        "PostgreSQL",
+        "Airflow",
+        "Docker",
+        "GitHub Actions",
+        "NestJS",
+        "Next.js"
+      ]
+    },
+    {
+      "title": "PokéMako",
+      "description": "Python ETL loading ~1,025 Pokémon from PokéAPI into PostgreSQL, served by a cached FastAPI API.",
+      "tags": [
+        "Data Engineering",
+        "All"
+      ],
+      "imgUrl": "/images/data-engineering.jpg",
+      "details": [
+        "Personal project, in progress.",
+        "A Python ETL loads ~1,025 Pokémon from PokéAPI into PostgreSQL, with automatic retries, idempotent upserts and schema migrations versioned with Alembic (SQLAlchemy).",
+        "A FastAPI API serves the data with a Redis cache. CI on GitHub Actions runs Ruff, pytest and SonarCloud."
+      ],
+      "stack": [
+        "Python",
+        "PostgreSQL",
+        "SQLAlchemy",
+        "Alembic",
+        "Redis",
+        "FastAPI",
+        "Docker",
+        "GitHub Actions"
+      ]
+    },
+    {
+      "title": "Real-time crypto analytics",
+      "description": "Streaming pipeline ingesting and processing continuous crypto data with Kafka and Spark.",
+      "tags": [
+        "Data Engineering",
+        "All"
+      ],
+      "imgUrl": "/images/epitech.jpg",
+      "details": [
+        "Epitech project, built in a team of 3.",
+        "Producer / consumer architecture with Kafka and Spark Streaming, ingesting and processing continuous crypto data streams.",
+        "Python services, a FastAPI back end and a React front end, all run with Docker."
+      ],
+      "stack": [
+        "Kafka",
+        "Spark Streaming",
+        "Python",
+        "FastAPI",
+        "React",
+        "Docker"
+      ]
+    },
+    {
+      "title": "Portfolio",
+      "description": "My portfolio using SCSS and React",
+      "tags": [
+        "Fullstack",
+        "All"
+      ],
+      "imgUrl": "/images/90d71de50f2c6659156500e7a4d76a618e1fcd63.png"
+    }
+  ],
+  "skills": {
+    "groups": [
+      {
+        "category": "Data",
+        "items": [
+          {
+            "name": "Python",
+            "icon": "/icons/python.svg"
+          },
+          {
+            "name": "PostgreSQL",
+            "icon": "/icons/postgresql.svg"
+          },
+          {
+            "name": "BigQuery",
+            "icon": "/icons/googlebigquery.svg"
+          }
+        ],
+        "more": [
+          {
+            "name": "MySQL",
+            "icon": "/icons/mysql.svg"
+          },
+          {
+            "name": "Pandas",
+            "icon": "/icons/pandas.svg"
+          },
+          {
+            "name": "NumPy",
+            "icon": "/icons/numpy.svg"
+          },
+          {
+            "name": "SQLAlchemy",
+            "icon": "/icons/sqlalchemy.svg"
+          }
+        ]
+      },
+      {
+        "category": "Pipelines & Big Data",
+        "items": [
+          {
+            "name": "Airflow",
+            "icon": "/icons/apacheairflow.svg"
+          },
+          {
+            "name": "dbt",
+            "icon": "/icons/dbt.png"
+          },
+          {
+            "name": "Spark",
+            "icon": "/icons/apachespark.svg"
+          },
+          {
+            "name": "Databricks",
+            "icon": "/icons/databricks.svg"
+          }
+        ],
+        "more": [
+          {
+            "name": "Airbyte",
+            "icon": "/icons/airbyte.svg"
+          }
+        ]
+      },
+      {
+        "category": "BI",
+        "items": [
+          {
+            "name": "Metabase",
+            "icon": "/icons/metabase.svg"
+          }
+        ],
+        "more": [
+          {
+            "name": "Looker Studio",
+            "icon": "/icons/lookerstudio.png"
+          }
+        ]
+      },
+      {
+        "category": "DevOps & Cloud",
+        "items": [
+          {
+            "name": "Docker",
+            "icon": "/icons/docker.svg"
+          },
+          {
+            "name": "Kubernetes",
+            "icon": "/icons/kubernetes.svg"
+          },
+          {
+            "name": "Terraform",
+            "icon": "/icons/terraform.svg"
+          },
+          {
+            "name": "AWS",
+            "icon": "/icons/aws.png"
+          }
+        ],
+        "more": [
+          {
+            "name": "Git",
+            "icon": "/icons/git.svg"
+          },
+          {
+            "name": "GitHub Actions",
+            "icon": "/icons/githubactions.svg"
+          },
+          {
+            "name": "Grafana",
+            "icon": "/icons/grafana.svg"
+          }
+        ]
+      },
+      {
+        "category": "Fullstack",
+        "items": [
+          {
+            "name": "FastAPI",
+            "icon": "/icons/fastapi.svg"
+          },
+          {
+            "name": "React",
+            "icon": "/icons/react.svg"
+          },
+          {
+            "name": "TypeScript",
+            "icon": "/icons/typescript.svg"
+          }
+        ],
+        "more": [
+          {
+            "name": "Django",
+            "icon": "/icons/django.svg"
+          },
+          {
+            "name": "JavaScript",
+            "icon": "/icons/javascript.svg"
+          },
+          {
+            "name": "Node.js",
+            "icon": "/icons/nodedotjs.svg"
+          }
+        ]
+      }
+    ],
+    "familiarWith": [
+      {
+        "name": "Kafka",
+        "icon": "/icons/apachekafka.svg"
+      },
+      {
+        "name": "Redis",
+        "icon": "/icons/redis.svg"
+      },
+      {
+        "name": "Mapbox",
+        "icon": "/icons/mapbox.svg"
+      },
+      {
+        "name": "PyTorch",
+        "icon": "/icons/pytorch.svg"
+      },
+      {
+        "name": "Scikit-learn",
+        "icon": "/icons/scikitlearn.svg"
+      },
+      {
+        "name": "spaCy",
+        "icon": "/icons/spacy.svg"
+      },
+      {
+        "name": "Java (Spring Boot)",
+        "icon": "/icons/springboot.svg"
+      },
+      {
+        "name": "Prometheus",
+        "icon": "/icons/prometheus.svg"
+      }
+    ]
+  },
+  "abouts": [
+    {
+      "title": "Data Engineer",
+      "description": "I enjoy designing the architecture around data and turning raw information into something reliable and ready to use. My quality control background makes me careful about data reliability, and I'm drawn to health and environmental challenges. Currently looking for a Data Engineer position.",
+      "imgUrl": "/images/data-engineering.jpg"
+    },
+    {
+      "title": "Software Architect & Application Developer (MSc), Epitech",
+      "description": "I graduated from Epitech with an MSc in Information Systems Architecture, specializing in Big Data and AI. Its project-based pedagogy started with an intense \"piscine\" covering code, project management and system administration.",
+      "imgUrl": "/images/epitech.jpg"
+    },
+    {
+      "title": "Fullstack Developer",
+      "description": "Fullstack development is where I started in tech, and I loved it. I enjoy working on both front end and back end, and I keep building for the pleasure of it.",
+      "imgUrl": "/images/b572de6716bffb14b3e24a2cfbe9cf09a1cb7367.png"
+    },
+    {
+      "title": "Chemist",
+      "description": "I started my career as a chemical engineer, trained at the ENCPB national school of science. While working, I took night classes at CNAM to earn my diploma.",
+      "imgUrl": "/images/293ff122a3fb7713843d86702f94cf8ead3663e4.png"
+    }
+  ],
+  "aboutMe": [
+    "Science has always been my starting point, and data is where I now apply it. I love the logical, hands-on side of the job: handling data, securing it, organizing it and making it usable. I'd like to put these skills to work in health or the environment, where good data can make a real difference.",
+    "I speak English and Spanish fluently, with intermediate Italian and Portuguese, and I love learning languages and discovering cultures, so I travel whenever I can. I'm a fan of fantasy novels, manga, anime and theatre, and I unwind with video games, from Zelda to Tekken, or a good meal with friends.",
+    "Feel free to get in touch if you'd like to talk data, science or a good restaurant recommendation."
+  ],
+  "experiences": [
+    {
+      "period": "2024 – 2026",
+      "works": [
+        {
+          "name": "Data Engineer & QA (Apprenticeship)",
+          "company": "Partoo",
+          "desc": "Built an automated pipeline from Jira, GitHub and Google Sheets into BigQuery (Airbyte, dbt), exposed in Metabase dashboards. Ensured data reliability through SQL deduplication, dbt tests, fixes to incorrect dashboard metrics and versioned technical documentation. QA: wrote ~60 Gherkin tests and caught ~40 bugs before release across 5–6 epics, with automation in Robot Framework and Playwright."
+        }
+      ]
+    },
+    {
+      "period": "2023 – 2026",
+      "works": [
+        {
+          "name": "MSc Software Architect & Application Developer (Bac +5, RNCP7), Big Data & AI specialization",
+          "company": "Epitech",
+          "desc": "Project-based learning; web and Java \"piscine\" bootcamps, system administration; project management."
+        }
+      ]
+    },
+    {
+      "period": "2022",
+      "works": [
+        {
+          "name": "Quality tech",
+          "company": "Curium pharma",
+          "desc": "Here I ran tests on medicinal radioactive tracer, so I had to be very meticulous."
+        }
+      ]
+    },
+    {
+      "period": "2021",
+      "works": [
+        {
+          "name": "Quality tech",
+          "company": "Pharma&Beauty",
+          "desc": "After COVID, I returned to my field and worked in a cosmetics lab where I had to develop a good critical eye and mind."
+        }
+      ]
+    },
+    {
+      "period": "2020",
+      "works": [
+        {
+          "name": "Lab tech",
+          "company": "Biogroup",
+          "desc": "During the COVID pandemic I worked as a PCR analyst, which made me learn a lot about biology as I had to interpret the PCR tests I had run in order to determine the presence of the virus. It was a teamwork and rotating-shift job. Given the circumstances, there was a lot of work, so I got to learn how to work hard, fast and how to be precise to avoid contamination."
+        }
+      ]
+    },
+    {
+      "period": "2018",
+      "works": [
+        {
+          "name": "Quality tech",
+          "company": "PPG",
+          "desc": "At PPG I had the opportunity to formulate, control and improve aeronautical mastic sealant. I learned a lot about team working and organization as well as hard work, as I had to work by night and by day."
+        }
+      ]
+    },
+    {
+      "period": "2017",
+      "works": [
+        {
+          "name": "Lab tech",
+          "company": "Eurofins",
+          "desc": "For my first employment as a lab tech, I had to run tests on building materials, looking for asbestos. It was a short experience which allowed me to improve my meticulousness."
+        }
+      ]
+    },
+    {
+      "period": "2015",
+      "works": [
+        {
+          "name": "R&D tech",
+          "company": "La Martiniquaise",
+          "desc": "This was an internship I had during my studies as a chemist, where I could create spirits and run tests on them. I learned how to manage a project, to be autonomous and organized."
+        }
+      ]
+    },
+    {
+      "period": "2014",
+      "works": [
+        {
+          "name": "Scooper",
+          "company": "Häagen-Dazs",
+          "desc": "Working at Häagen-Dazs for a summer, I learned to work with clients, to handle my stress and to work under pressure. As it was my first job, I learned a lot about responsibilities, punctuality and working with others."
+        }
+      ]
+    }
+  ]
+}

@@ -17,19 +17,75 @@
     }
   }
   
-  .app__skills-list {
+  .app__skills-groups {
     flex: 1;
+    margin-right: 5rem;
+  
+    @media screen and (max-width: 900px) {
+      margin-right: 0;
+      text-align: center;
+    }
+  }
+  
+  .app__skills-group-title {
+    margin: 1rem 1rem 0;
+    text-align: left;
+  
+    @media screen and (max-width: 900px) {
+      text-align: center;
+    }
+  }
+  
+  .app__skills-familiar-title {
+    margin-top: 2rem;
+    color: var(--gray-color);
+    font-weight: 500;
+  }
+  
+  .app__skills-list {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-start;
     align-items: flex-start;
   
-    margin-right: 5rem;
-  
     @media screen and (max-width: 900px) {
-      margin-right: 0;
       justify-content: center;
       align-items: center;
+    }
+  }
+  
+  // Collapsed content stays in the DOM (indexable), only hidden visually
+  .is-collapsed .app__skills-more {
+    display: none;
+  }
+  
+  .app__skills-badge {
+    font-weight: 800;
+    color: var(--gray-color);
+  }
+  
+  // Same look as the contact form button (Footer.scss)
+  .app__skills-toggle {
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    border: none;
+    background-color: var(--secondary-color);
+  
+    font-weight: 500;
+    color: var(--white-color);
+    margin: 2rem 1rem 0;
+    font-family: var(--font-base);
+  
+    transition: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+    cursor: pointer;
+  
+    &:hover {
+      background-color: #2430af;
+    }
+  
+    &:focus-visible {
+      outline: 2px solid var(--secondary-color);
+      outline-offset: 3px;
     }
   }
   
@@ -50,6 +106,7 @@
       img {
         width: 50%;
         height: 50%;
+        object-fit: contain; // keeps non-square logos (AWS) undistorted
       }
   
       &:hover {
@@ -79,6 +136,10 @@
         margin-top: 1rem;
       }
     }
+  }
+  
+  .app__skills-exp-list {
+    width: 100%;
   }
   
   .app__skills-exp {
@@ -127,6 +188,7 @@
   
   .app__skills-exp-year {
     margin-right: 3rem;
+    min-width: 7.5rem; // keeps names aligned between "2022" and "2024 – 2026"
   
     p {
       font-weight: 800;
@@ -135,6 +197,7 @@
   
     @media screen and (max-width: 450px) {
       margin-right: 1rem;
+      min-width: 4.5rem;
     }
   }
   
@@ -147,7 +210,6 @@
     color: var(--gray-color) !important;
     text-align: center !important;
     line-height: 1.5 !important;
-    opacity: 1 !important;
   
     @media screen and (min-width: 2000px) {
       font-size: 1.75rem !important;

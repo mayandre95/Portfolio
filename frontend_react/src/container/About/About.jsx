@@ -1,30 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 
 import { AppWrap, MotionWrap} from '../../wrapper';
 import './About.scss';
-import { urlFor, client } from '../../client';
+import data from '../../data/data.json';
 
 //const abouts=[{title 'web development', description: 'I am a good developper.', imgUrl: ''},
 //{title 'web development', description: 'I am a good developper.', imgUrl: ''},
 //{title 'web development', description: 'I am a good developper.', imgUrl: ''},]   
 
 const About = () => {
-  const [abouts, setAbouts] = useState([]);
-
-//fetch real dynamic data from sanity
-
-  useEffect(() => {
-    const query = '*[_type == "abouts"]';
-
-    client.fetch(query).then((data) => {
-      setAbouts(data);
-    });
-  }, []);
+  const { abouts, aboutMe } = data;
 
   return (
     <>
-      <h2 className="head-text">I Know that <span>Good Design</span> <br />means  <span>Good Business</span></h2>
+      <h2 className="head-text">I'm a former <span>Chemist</span>, currently <span>Data Engineer</span> <br />with an MSc <span>Software Architect &amp; Application Developer</span> from Epitech</h2>
 
       <div className="app__profiles">
         {abouts.map((about, index) => (
@@ -35,10 +25,17 @@ const About = () => {
             className="app__profile-item"
             key={about.title + index}
           >
-            <img src={urlFor(about.imgUrl).url()} alt={about.title} />
+            <img src={about.imgUrl} alt={about.title} />
             <h2 className="bold-text" style={{ marginTop: 20 }}>{about.title}</h2>
             <p className="p-text" style={{ marginTop: 10 }}>{about.description}</p>
           </motion.div>
+        ))}
+      </div>
+
+      <h2 className="head-text" style={{ marginTop: 40 }}>About <span>Me</span></h2>
+      <div style={{ maxWidth: 800, marginTop: 20 }}>
+        {aboutMe.map((paragraph) => (
+          <p className="p-text" style={{ marginTop: 15, textAlign: 'center' }} key={paragraph}>{paragraph}</p>
         ))}
       </div>
     </>

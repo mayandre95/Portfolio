@@ -21,3 +21,6 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# migration input (contains contact messages and old credentials)
+/_migration

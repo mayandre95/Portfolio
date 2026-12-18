@@ -25,16 +25,16 @@ const Header = () => (
     >
       <div className="app__header-badge">
         <div className="badge-cmp app__flex">
-          <span>👋</span>
+          <span>👋🏽</span>
           <div style={{ marginLeft: 20 }}>
-            <p className="p-text">Hello, I am</p>
+            <p className="p-text">Hello, and welcome to my portfolio ! I'm</p>
             <h1 className="head-text">André</h1>
+            <p className="p-text">I'm a data engineer</p>
           </div>
         </div>
 
         <div className="tag-cmp app__flex">
-          <p className="p-text">Web Developer</p>
-          <p className="p-text">Freelancer</p>
+          <p className="p-text">Data Engineer</p>
         </div>
       </div>
     </motion.div>
@@ -59,9 +59,13 @@ const Header = () => (
       whileInView={scaleVariants.whileInView}
       className="app__header-circles"
     >
-      {[images.flutter, images.redux, images.sass].map((circle, index) => (
-        <div className="circle-cmp app__flex" key={`circle-${index}`}>
-          <img src={circle} alt="profile_bg" />
+      {[
+        { src: '/icons/dbt.png', alt: 'dbt' },
+        { src: '/icons/python.svg', alt: 'Python' },
+        { src: '/icons/apacheairflow.svg', alt: 'Apache Airflow' },
+      ].map((circle) => (
+        <div className="circle-cmp app__flex" key={circle.alt}>
+          <img src={circle.src} alt={circle.alt} />
         </div>
       ))}
     </motion.div>

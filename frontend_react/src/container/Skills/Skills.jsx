@@ -1,88 +1,130 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Tooltip } from 'react-tooltip';
 
 
 import { AppWrap, MotionWrap } from '../../wrapper';
-import { urlFor, client } from '../../client';
+import data from '../../data/data.json';
 import './Skills.scss';
 
+const SKILL_BG = '#edf2f8';
+const VISIBLE_EXPERIENCES = 4;
+
+// Most recent first, by the first year of the period ("2024 – 2026" -> 2024).
+// Array.prototype.sort is stable, so equal years keep their data.json order.
+const startYear = (period) => Number((period.match(/\d{4}/) || [0])[0]);
+const experiences = [...data.experiences].sort((a, b) => startYear(b.period) - startYear(a.period));
+const { groups, familiarWith } = data.skills;
+
+const SkillItem = ({ skill, more }) => (
+  <motion.div
+    whileInView={{ opacity: [0, 1] }}
+    transition={{ duration: 0.5 }}
+    className={`app__skills-item app__flex${more ? ' app__skills-more' : ''}`}
+  >
+    <div className="app__flex" style={{ backgroundColor: SKILL_BG }}>
+      {skill.icon
+        ? <img src={skill.icon} alt={skill.name} />
+        : <span className="app__skills-badge" aria-hidden="true">{skill.short}</span>}
+    </div>
+    <p className="p-text">{skill.name}</p>
+  </motion.div>
+);
+
+const ToggleButton = ({ expanded, onClick, controls }) => (
+  <button
+    type="button"
+    className="app__skills-toggle p-text"
+    aria-expanded={expanded}
+    aria-controls={controls}
+    onClick={onClick}
+  >
+    {expanded ? 'See less' : 'See more'}
+  </button>
+);
+
 const Skills = () => {
-  const [experiences, setExperiences] = useState([]);
-  const [skills, setSkills] = useState([]);
-
-  useEffect(() => {
-    const query = '*[_type == "experiences"]';
-    const skillsQuery = '*[_type == "skills"]';
-
-    client.fetch(query).then((data) => {
-      setExperiences(data);
-    });
-
-    client.fetch(skillsQuery).then((data) => {
-      setSkills(data);
-    });
-  }, []);
+  const [showAllSkills, setShowAllSkills] = useState(false);
+  const [showAllExperiences, setShowAllExperiences] = useState(false);
 //on peut ajouter des ? derrier les variable lorsqu'elles peuvent être vide ; exemple apres skills?.map((skill)=>...)
   return (
     <>
       <h2 className="head-text">Skills & Experiences</h2>
 
       <div className="app__skills-container">
-        <motion.div className="app__skills-list"> 
-          {skills.map((skill) => (
-            <motion.div
-              whileInView={{ opacity: [0, 1] }}
-              transition={{ duration: 0.5 }}
-              className="app__skills-item app__flex"
-              key={skill.name}
-            >
+        <div className="app__skills-groups">
+          {/* Hidden items stay in the DOM (CSS display: none) so they remain indexable */}
+          <div id="skills-groups" className={showAllSkills ? '' : 'is-collapsed'}>
+            {groups.map((group) => (
               <div
-                className="app__flex"
-                style={{ backgroundColor: skill.bgColor }}
+                className={`app__skills-group${group.items.length ? '' : ' app__skills-more'}`}
+                key={group.category}
               >
-                <img src={urlFor(skill.icon)} alt={skill.name} />
+                <h3 className="bold-text app__skills-group-title">{group.category}</h3>
+                <div className="app__skills-list">
+                  {group.items.map((skill) => <SkillItem skill={skill} key={skill.name} />)}
+                  {group.more.map((skill) => <SkillItem skill={skill} more key={skill.name} />)}
+                </div>
               </div>
-              <p className="p-text">{skill.name}</p>
-            </motion.div>
-          ))}
-        </motion.div>
+            ))}
+            <div className="app__skills-group app__skills-more">
+              <h3 className="p-text app__skills-group-title app__skills-familiar-title">Familiar with</h3>
+              <div className="app__skills-list">
+                {familiarWith.map((skill) => <SkillItem skill={skill} key={skill.name} />)}
+              </div>
+            </div>
+          </div>
+          <ToggleButton
+            expanded={showAllSkills}
+            controls="skills-groups"
+            onClick={() => setShowAllSkills(!showAllSkills)}
+          />
+        </div>
         <div className="app__skills-exp">
-          {experiences.map((experience) => (
-            <motion.div
-              className="app__skills-exp-item"
-              key={experience.year}
-            >
-              <div className="app__skills-exp-year">
-                <p className="bold-text">{experience.year}</p>
-              </div>
-              <motion.div className="app__skills-exp-works">
-                {experience.works.map((work) => (
-                  <>
-                    <motion.div
-                      whileInView={{ opacity: [0, 1] }}
-                      transition={{ duration: 0.5 }}
-                      className="app__skills-exp-work"
-                      data-tip
-                      data-for={work.name}
-                      key={work.name}
-                    >
-                      <h4 className="bold-text">{work.name}</h4>
-                      <p className="p-text">{work.company}</p>
-                    </motion.div>
-                    <Tooltip
-                      id={work.name}
-                      effect="solid"
-                      arrowColor="#fff"
-                      className="skills-tooltip"
-                    >
-                      {work.desc}
-                    </Tooltip>
-                  </>
-                ))}
+          <div id="experiences-list" className={`app__skills-exp-list${showAllExperiences ? '' : ' is-collapsed'}`}>
+            {experiences.map((experience, index) => (
+              <motion.div
+                className={`app__skills-exp-item${index >= VISIBLE_EXPERIENCES ? ' app__skills-more' : ''}`}
+                key={experience.period + experience.works[0].company}
+              >
+                <div className="app__skills-exp-year">
+                  <p className="bold-text">{experience.period}</p>
+                </div>
+                <motion.div className="app__skills-exp-works">
+                  {experience.works.map((work, workIndex) => (
+                    <React.Fragment key={work.name}>
+                      <motion.div
+                        whileInView={{ opacity: [0, 1] }}
+                        transition={{ duration: 0.5 }}
+                        className="app__skills-exp-work"
+                        data-tooltip-id={`exp-tooltip-${index}-${workIndex}`}
+                        key={work.name}
+                      >
+                        <h4 className="bold-text">{work.name}</h4>
+                        <p className="p-text">{work.company}</p>
+                      </motion.div>
+                      <Tooltip
+                        id={`exp-tooltip-${index}-${workIndex}`}
+                        effect="solid"
+                        arrowColor="#fff"
+                        className="skills-tooltip"
+                        opacity={1}
+                      >
+                        {work.desc}
+                      </Tooltip>
+                    </React.Fragment>
+                  ))}
+                </motion.div>
               </motion.div>
-            </motion.div>
-          ))}
+            ))}
+          </div>
+          {experiences.length > VISIBLE_EXPERIENCES && (
+            <ToggleButton
+              expanded={showAllExperiences}
+              controls="experiences-list"
+              onClick={() => setShowAllExperiences(!showAllExperiences)}
+            />
+          )}
         </div>
       </div>
     </>

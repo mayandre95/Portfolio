@@ -1,0 +1,158 @@
+/* One-page A4 CV. Open cv-en.html or cv-fr.html in Safari, then File > Export as PDF
+   (or Print > Save as PDF, paper size A4, no headers and footers). */
+
+@page {
+  size: A4;
+  margin: 9mm 13mm;
+}
+
+:root {
+  --accent: #313bac; /* same blue as the portfolio */
+  --text: #1f2430;
+  --muted: #5b6475;
+  --rule: #d9dde6;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 8.9pt;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+/* Screen preview: an A4 sheet */
+@media screen {
+  body {
+    background: #eef0f4;
+    padding: 24px 0;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 9mm 13mm;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Header */
+header {
+  margin-bottom: 7pt;
+}
+h1 {
+  font-size: 20pt;
+  font-weight: 700;
+  letter-spacing: 0.2pt;
+  line-height: 1.1;
+}
+.role {
+  font-size: 11pt;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 1pt 0 2.5pt;
+}
+.contact {
+  margin-top: 1.5pt;
+  color: var(--muted);
+}
+.contact span + span::before {
+  content: "·";
+  margin: 0 5pt;
+  color: var(--rule);
+}
+
+/* Sections */
+section {
+  margin-top: 6pt;
+}
+h2 {
+  font-size: 9.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8pt;
+  color: var(--accent);
+  border-bottom: 0.75pt solid var(--rule);
+  padding-bottom: 1.5pt;
+  margin-bottom: 4pt;
+}
+
+.summary {
+  margin-top: 1pt;
+}
+
+/* Entries (job, project, degree) */
+.entry {
+  margin-bottom: 5pt;
+  break-inside: avoid;
+}
+.entry:last-child {
+  margin-bottom: 0;
+}
+.entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8pt;
+}
+.entry-title {
+  font-weight: 700;
+}
+.entry-title .org {
+  font-weight: 400;
+  color: var(--muted);
+}
+.date {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.meta {
+  color: var(--muted);
+  margin-top: 0.5pt;
+}
+.meta a {
+  color: var(--accent);
+}
+
+ul {
+  margin-top: 2pt;
+  padding-left: 11pt;
+}
+li {
+  margin-bottom: 0.8pt;
+}
+li::marker {
+  color: var(--accent);
+}
+
+/* Skills grid */
+.skills {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 8pt;
+  row-gap: 1.5pt;
+}
+.skills dt {
+  font-weight: 700;
+}
+
+/* Education: compact lines */
+.edu .entry {
+  margin-bottom: 2.5pt;
+}
