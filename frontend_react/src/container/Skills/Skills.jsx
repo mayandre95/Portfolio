@@ -5,6 +5,7 @@ import { Tooltip } from 'react-tooltip';
 
 import { AppWrap, MotionWrap } from '../../wrapper';
 import data from '../../data/data.json';
+import { useLanguage } from '../../i18n';
 import './Skills.scss';
 
 const SKILL_BG = '#edf2f8';
@@ -19,6 +20,7 @@ const { groups, familiarWith } = data.skills;
 const SkillItem = ({ skill, more }) => (
   <motion.div
     whileInView={{ opacity: [0, 1] }}
+    viewport={{ once: true }}
     transition={{ duration: 0.5 }}
     className={`app__skills-item app__flex${more ? ' app__skills-more' : ''}`}
   >
@@ -31,7 +33,10 @@ const SkillItem = ({ skill, more }) => (
   </motion.div>
 );
 
-const ToggleButton = ({ expanded, onClick, controls }) => (
+const ToggleButton = ({ expanded, onClick, controls }) => {
+  const { t } = useLanguage();
+
+  return (
   <button
     type="button"
     className="app__skills-toggle p-text"
@@ -39,17 +44,19 @@ const ToggleButton = ({ expanded, onClick, controls }) => (
     aria-controls={controls}
     onClick={onClick}
   >
-    {expanded ? 'See less' : 'See more'}
+    {expanded ? t.skills.seeLess : t.skills.seeMore}
   </button>
-);
+  );
+};
 
 const Skills = () => {
   const [showAllSkills, setShowAllSkills] = useState(false);
   const [showAllExperiences, setShowAllExperiences] = useState(false);
+  const { t, tr } = useLanguage();
 //on peut ajouter des ? derrier les variable lorsqu'elles peuvent être vide ; exemple apres skills?.map((skill)=>...)
   return (
     <>
-      <h2 className="head-text">Skills & Experiences</h2>
+      <h2 className="head-text">{t.skills.title}</h2>
 
       <div className="app__skills-container">
         <div className="app__skills-groups">
@@ -68,7 +75,7 @@ const Skills = () => {
               </div>
             ))}
             <div className="app__skills-group app__skills-more">
-              <h3 className="p-text app__skills-group-title app__skills-familiar-title">Familiar with</h3>
+              <h3 className="p-text app__skills-group-title app__skills-familiar-title">{t.skills.familiarWith}</h3>
               <div className="app__skills-list">
                 {familiarWith.map((skill) => <SkillItem skill={skill} key={skill.name} />)}
               </div>
@@ -92,15 +99,15 @@ const Skills = () => {
                 </div>
                 <motion.div className="app__skills-exp-works">
                   {experience.works.map((work, workIndex) => (
-                    <React.Fragment key={work.name}>
+                    <React.Fragment key={work.company}>
                       <motion.div
                         whileInView={{ opacity: [0, 1] }}
+                        viewport={{ once: true }}
                         transition={{ duration: 0.5 }}
                         className="app__skills-exp-work"
                         data-tooltip-id={`exp-tooltip-${index}-${workIndex}`}
-                        key={work.name}
                       >
-                        <h4 className="bold-text">{work.name}</h4>
+                        <h4 className="bold-text">{tr(work.name)}</h4>
                         <p className="p-text">{work.company}</p>
                       </motion.div>
                       <Tooltip
@@ -110,7 +117,7 @@ const Skills = () => {
                         className="skills-tooltip"
                         opacity={1}
                       >
-                        {work.desc}
+                        {tr(work.desc)}
                       </Tooltip>
                     </React.Fragment>
                   ))}

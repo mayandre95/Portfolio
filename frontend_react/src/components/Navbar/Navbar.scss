@@ -170,3 +170,34 @@
     display: none;
   }
 }
+// EN / FR switch
+.app__navbar-lang {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 1rem;
+  background-color: var(--white-color);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
+  font-family: var(--font-base);
+  font-weight: 500;
+  color: var(--gray-color);
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+
+  .is-active {
+    color: var(--secondary-color);
+    font-weight: 800;
+  }
+
+  &:hover,
+  &:focus-visible {
+    box-shadow: 0 0 10px rgba(49, 59, 172, 0.3);
+  }
+
+  @media screen and (max-width: 900px) {
+    margin-left: auto;
+    margin-right: 1rem;
+  }
+}

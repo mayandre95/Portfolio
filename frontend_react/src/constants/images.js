@@ -24,6 +24,7 @@ import about03 from '../assets/about03.png';
 import about04 from '../assets/about04.png';
 
 import profile from '../assets/profile.png';
+import profileWebp from '../assets/profile.webp';
 import circle from '../assets/circle.svg';
 import logo from '../assets/logo.png';
 import a_logo from '../assets/a_logo.png';
@@ -69,6 +70,7 @@ const images = {
   about03,
   about04,
   profile,
+  profileWebp,
   circle,
   circle1,
   circle2,

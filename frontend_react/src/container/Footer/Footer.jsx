@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 
 import { images, cv } from '../../constants';
 import { AppWrap, MotionWrap } from '../../wrapper';
+import { useLanguage } from '../../i18n';
 import './Footer.scss';
 
 const Footer = () => {
@@ -9,6 +10,7 @@ const Footer = () => {
   const [isFormSubmitted, setIsFormSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const { lang, t } = useLanguage();
 
   const { name, email, message } = formData;
 
@@ -22,11 +24,11 @@ const Footer = () => {
     if (loading) return;
 
     if (!name.trim() || !email.trim() || !message.trim()) {
-      setError('Please fill in your name, email and message.');
+      setError(t.footer.errorEmpty);
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError('Please enter a valid email address.');
+      setError(t.footer.errorEmail);
       return;
     }
 
@@ -46,14 +48,14 @@ const Footer = () => {
       })
       .catch((err) => {
         setLoading(false);
-        setError('Something went wrong, your message was not sent. Please email me directly at andre.mayala@outlook.fr.');
+        setError(t.footer.errorSend);
         console.error(err);
       });
   };
 
   return (
     <>
-      <h2 className="head-text">Take a coffee & chat with me</h2>
+      <h2 className="head-text">{t.footer.title}</h2>
 
       <div className="app__footer-cards">
         <div className="app__footer-card ">
@@ -66,26 +68,32 @@ const Footer = () => {
         </div>
       </div>
       <p className="p-text app__footer-cv">
-        Download my CV: <a href={cv.en} download>CV (EN)</a> · <a href={cv.fr} download>CV (FR)</a>
+        {t.footer.downloadCv}{' '}
+        {(lang === 'fr' ? ['fr', 'en'] : ['en', 'fr']).map((code, index) => (
+          <React.Fragment key={code}>
+            {index > 0 && ' · '}
+            <a href={cv[code]} download>CV ({code.toUpperCase()})</a>
+          </React.Fragment>
+        ))}
       </p>
       {!isFormSubmitted ? (
         <div className="app__footer-form app__flex">
           <div className="app__flex">
-            <input className="p-text" type="text" placeholder="Your Name" name="name" value={name} onChange={handleChangeInput} />
+            <input className="p-text" type="text" placeholder={t.footer.name} name="name" value={name} onChange={handleChangeInput} />
           </div>
           <div className="app__flex">
-            <input className="p-text" type="email" placeholder="Your Email" name="email" value={email} onChange={handleChangeInput} />
+            <input className="p-text" type="email" placeholder={t.footer.email} name="email" value={email} onChange={handleChangeInput} />
           </div>
           <div>
             <textarea
               className="p-text"
-              placeholder="Your Message"
+              placeholder={t.footer.message}
               value={message}
               name="message"
               onChange={handleChangeInput}
             />
           </div>
-          <button type="button" className="p-text" onClick={handleSubmit} disabled={loading}>{!loading ? 'Send Message' : 'Sending...'}</button>
+          <button type="button" className="p-text" onClick={handleSubmit} disabled={loading}>{!loading ? t.footer.send : t.footer.sending}</button>
           {error && (
             <p className="p-text app__footer-error" role="alert">{error}</p>
           )}
@@ -93,7 +101,7 @@ const Footer = () => {
       ) : (
         <div>
           <h3 className="head-text">
-            Thank you for getting in touch!
+            {t.footer.thanks}
           </h3>
         </div>
       )}

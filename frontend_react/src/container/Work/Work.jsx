@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 import { AppWrap, MotionWrap } from '../../wrapper';
 import data from '../../data/data.json';
+import { useLanguage } from '../../i18n';
 import './Work.scss';
 
 // A details entry is either a plain paragraph (string)
@@ -31,6 +32,9 @@ const DetailBlock = ({ block }) => {
 
 const WorkModal = ({ work, onClose }) => {
   const closeRef = useRef(null);
+  const { t, tr } = useLanguage();
+  const title = tr(work.title);
+  const details = tr(work.details);
 
   useEffect(() => {
     const handleKey = (e) => {
@@ -75,21 +79,21 @@ const WorkModal = ({ work, onClose }) => {
           ref={closeRef}
           className="app__work-modal-close app__flex"
           onClick={onClose}
-          aria-label="Close"
+          aria-label={t.work.close}
         >
           <AiOutlineClose />
         </button>
 
-        <h2 id="work-modal-title" className="head-text">{work.title}</h2>
+        <h2 id="work-modal-title" className="head-text">{title}</h2>
 
         {work.imgUrl && (
-          <img className="app__work-modal-img" src={work.imgUrl} alt={work.title} />
+          <img className="app__work-modal-img" src={work.imgUrl} alt={title} />
         )}
 
         <div className="app__work-modal-body">
-          {work.details
-            ? work.details.map((block, index) => <DetailBlock key={index} block={block} />)
-            : <p className="p-text">{work.description}</p>}
+          {details
+            ? details.map((block, index) => <DetailBlock key={index} block={block} />)
+            : <p className="p-text">{tr(work.description)}</p>}
         </div>
 
         {work.stack && (
@@ -104,7 +108,7 @@ const WorkModal = ({ work, onClose }) => {
           <div className="app__work-modal-links">
             {work.projectLink && (
               <a href={work.projectLink} target="_blank" rel="noreferrer" className="p-text">
-                <AiFillEye /> Live demo
+                <AiFillEye /> {t.work.liveDemo}
               </a>
             )}
             {work.codeLink && (
@@ -125,6 +129,7 @@ const Work = () => {
   const [activeFilter, setActiveFilter] = useState('All');
   const [animateCard, setAnimateCard] = useState({ y: 0, opacity: 1 });
   const [selectedWork, setSelectedWork] = useState(null);
+  const { t, tr } = useLanguage();
 
   const handleWorkFilter = (item) => {
     setActiveFilter(item);
@@ -152,7 +157,7 @@ const Work = () => {
 
   return (
     <>
-      <h2 className="head-text">My Creative <span>Portfolio</span> Section</h2>
+      <h2 className="head-text">{t.work.title}</h2>
 
       <div className="app__work-filter">
         {['Data Engineering', 'Fullstack', 'All'].map((item, index) => (
@@ -161,7 +166,7 @@ const Work = () => {
             onClick={() => handleWorkFilter(item)}
             className={`app__work-filter-item app__flex p-text ${activeFilter === item ? 'item-active' : ''}`}
           >
-            {item}
+            {t.work.filters[item] || item}
           </div>
         ))}
       </div>
@@ -177,14 +182,14 @@ const Work = () => {
             key={index}
             role="button"
             tabIndex={0}
-            aria-label={`${work.title}: show details`}
+            aria-label={`${tr(work.title)}: ${t.work.showDetails}`}
             onClick={() => setSelectedWork(work)}
             onKeyDown={(e) => handleCardKey(e, work)}
           >
             <div
               className="app__work-img app__flex"
             >
-              <img src={work.imgUrl} alt={work.title} />
+              <img src={work.imgUrl} alt={tr(work.title)} />
 
               {(work.projectLink || work.codeLink) && (
                 <motion.div
@@ -197,11 +202,12 @@ const Work = () => {
                       href={work.projectLink}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={`${work.title}: live demo`}
+                      aria-label={`${tr(work.title)}: ${t.work.liveDemo}`}
                       onClick={(e) => e.stopPropagation()}
                     >
                       <motion.div
                         whileInView={{ scale: [0, 1] }}
+                        viewport={{ once: true }}
                         whileHover={{ scale: [1, 0.90] }}
                         transition={{ duration: 0.25 }}
                         className="app__flex"
@@ -215,11 +221,12 @@ const Work = () => {
                       href={work.codeLink}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={`${work.title}: GitHub`}
+                      aria-label={`${tr(work.title)}: GitHub`}
                       onClick={(e) => e.stopPropagation()}
                     >
                       <motion.div
                         whileInView={{ scale: [0, 1] }}
+                        viewport={{ once: true }}
                         whileHover={{ scale: [1, 0.90] }}
                         transition={{ duration: 0.25 }}
                         className="app__flex"
@@ -233,11 +240,11 @@ const Work = () => {
             </div>
 
             <div className="app__work-content app__flex">
-              <h4 className="bold-text">{work.title}</h4>
-              <p className="p-text" style={{ marginTop: 10 }}>{work.description}</p>
+              <h4 className="bold-text">{tr(work.title)}</h4>
+              <p className="p-text" style={{ marginTop: 10 }}>{tr(work.description)}</p>
 
               <div className="app__work-tag app__flex">
-                <p className="p-text">{work.tags[0]}</p>
+                <p className="p-text">{t.work.filters[work.tags[0]] || work.tags[0]}</p>
               </div>
             </div>
           </div>
@@ -248,7 +255,7 @@ const Work = () => {
       {createPortal(
         <AnimatePresence>
           {selectedWork && (
-            <WorkModal key={selectedWork.title} work={selectedWork} onClose={closeModal} />
+            <WorkModal key={selectedWork.imgUrl} work={selectedWork} onClose={closeModal} />
           )}
         </AnimatePresence>,
         document.body,
