@@ -19,7 +19,7 @@ const About = () => {
       <h2 className="head-text">{t.about.title}</h2>
 
       <div className="app__profiles">
-        {abouts.map((about, index) => (
+        {abouts.map((about) => (
           <motion.div
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}

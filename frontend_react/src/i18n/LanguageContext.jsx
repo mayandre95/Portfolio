@@ -10,7 +10,7 @@ const initialLanguage = () => {
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (LANGUAGES.includes(saved)) return saved;
-  } catch (e) {
+  } catch {
     // localStorage can be blocked (private mode): fall back to the browser language
   }
   return (navigator.language || '').toLowerCase().startsWith('fr') ? 'fr' : 'en';
@@ -28,7 +28,7 @@ export const LanguageProvider = ({ children }) => {
       ?.setAttribute('content', strings[lang].pageDescription);
     try {
       window.localStorage.setItem(STORAGE_KEY, lang);
-    } catch (e) {
+    } catch {
       // ignore: the choice just won't be remembered
     }
   }, [lang]);
