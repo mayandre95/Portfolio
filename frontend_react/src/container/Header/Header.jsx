@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 
 import { AppWrap } from '../../wrapper';
-import { images } from '../../constants';
+import { images, cv } from '../../constants';
+import { useLanguage } from '../../i18n';
 import './Header.scss';
 
 const scaleVariants = {
@@ -16,10 +17,16 @@ const scaleVariants = {
   },
 };
 
-const Header = () => (
+const Header = () => {
+  const { lang, t } = useLanguage();
+  // If a browser accepts WebP but fails to decode the file, fall back to the PNG
+  const [webpFailed, setWebpFailed] = useState(false);
+
+  return (
   <div className="app__header app__flex">
     <motion.div
       whileInView={{ x: [-100, 0], opacity: [0, 1] }}
+      viewport={{ once: true }}
       transition={{ duration: 0.5 }}
       className="app__header-info"
     >
@@ -27,26 +34,34 @@ const Header = () => (
         <div className="badge-cmp app__flex">
           <span>👋🏽</span>
           <div style={{ marginLeft: 20 }}>
-            <p className="p-text">Hello, and welcome to my portfolio ! I'm</p>
-            <h1 className="head-text">André</h1>
-            <p className="p-text">I'm a data engineer</p>
+            <p className="p-text">{t.header.greeting}</p>
+            <h1 className="head-text app__header-name">André Mayala</h1>
+            <p className="p-text app__header-role">{t.header.role}</p>
+            <p className="p-text app__header-status">{t.header.status}</p>
           </div>
         </div>
 
-        <div className="tag-cmp app__flex">
-          <p className="p-text">Data Engineer</p>
+        <div className="app__header-actions">
+          <a href="#work" className="app__header-btn p-text">{t.header.projects}</a>
+          <a href={cv[lang]} download className="app__header-btn is-secondary p-text">{t.header.cv}</a>
         </div>
       </div>
     </motion.div>
 
     <motion.div
       whileInView={{ opacity: [0, 1] }}
+      viewport={{ once: true }}
       transition={{ duration: 0.5, delayChildren: 0.5 }}
       className="app__header-img"
     >
-      <img src={images.profile} alt="profile_bg" />
+      {/* WebP (about 70 KB) for current browsers, PNG fallback for older ones */}
+      <picture className="app__header-picture">
+        {!webpFailed && <source srcSet={images.profileWebp} type="image/webp" />}
+        <img src={images.profile} alt="André Mayala" onError={() => setWebpFailed(true)} />
+      </picture>
       <motion.img
         whileInView={{ scale: [0, 1] }}
+        viewport={{ once: true }}
         transition={{ duration: 1, ease: 'easeInOut' }}
         src={images.circle}
         alt="profile_circle"
@@ -57,6 +72,7 @@ const Header = () => (
     <motion.div
       variants={scaleVariants}
       whileInView={scaleVariants.whileInView}
+      viewport={{ once: true }}
       className="app__header-circles"
     >
       {[
@@ -70,6 +86,7 @@ const Header = () => (
       ))}
     </motion.div>
   </div>
-);
+  );
+};
 
 export default AppWrap(Header, 'home');

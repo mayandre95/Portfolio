@@ -2,7 +2,10 @@
   "works": [
     {
       "title": "ImmoMako",
-      "description": "Where to buy in France for your budget and priorities? 20 million rows of public data turned into a ranking of 19,000 communes.",
+      "description": {
+        "en": "Where to buy in France for your budget and priorities? 20 million rows of public data turned into a ranking of 19,000 communes.",
+        "fr": "Où acheter en France selon son budget et ses priorités ? 20 millions de lignes de données publiques, transformées en un classement de 19 000 communes."
+      },
       "tags": [
         "Data Engineering",
         "All"
@@ -10,41 +13,78 @@
       "projectLink": "https://immomako.vercel.app/",
       "codeLink": "https://github.com/mayandre95/ImmoMako",
       "imgUrl": "/images/immomako.png",
-      "details": [
-        {
-          "heading": "The problem",
-          "text": "Price per m² alone is not enough to choose where to buy. The other useful information exists, but it is scattered across several public bodies."
-        },
-        {
-          "heading": "The solution",
-          "text": "ImmoMako brings this data together by commune. Users enter their budget, set how much price, social mix, amenities and safety matter to them, and get their own ranking on a map."
-        },
-        {
-          "heading": "How it works",
-          "text": "Public sources → Python → PostgreSQL → dbt → API → app. Python loaders ingest open data (DVF property sales 2021–2025, income, Banque de France loan rates, amenities, crime statistics) into PostgreSQL. dbt transforms it in 39 models, and a NestJS API serves a Next.js map. Airflow schedules the updates and GitHub Actions tests every change."
-        },
-        {
-          "heading": "The challenge: houses counted twice",
-          "text": "In the sales data, a house appears once for each use of its land. Its floor area was added up several times, and its price per m² divided accordingly: 17% of house sales were affected. After the fix, the median price in rural communes went from €1,329 to €1,649 per m². An automated test now checks this case."
-        },
-        {
-          "heading": "Results",
-          "items": [
-            "20.4 million rows processed in about 15 minutes",
-            "34,920 communes covered, 19,083 ranked",
-            "200+ automated tests"
-          ]
-        },
-        {
-          "heading": "Limits and next steps",
-          "text": "Prices mix houses and flats, and some areas do not publish all the data. Next step: a detailed map of amenities."
-        },
-        {
-          "heading": "Try it",
-          "text": "Online version: lighter national database on Neon, API on Render, app on Vercel. Guest access, no sign-up. The first load can take up to a minute while the free server wakes up."
-        },
-        "Started as a group school project, which I then took over, fixed and finished on my own."
-      ],
+      "details": {
+        "en": [
+          {
+            "heading": "The problem",
+            "text": "Price per m² alone is not enough to choose where to buy. The other useful information exists, but it is scattered across several public bodies."
+          },
+          {
+            "heading": "The solution",
+            "text": "ImmoMako brings this data together by commune. Users enter their budget, set how much price, social mix, amenities and safety matter to them, and get their own ranking on a map."
+          },
+          {
+            "heading": "How it works",
+            "text": "Public sources → Python → PostgreSQL → dbt → API → app. Python loaders ingest open data (DVF property sales 2021–2025, income, Banque de France loan rates, amenities, crime statistics) into PostgreSQL. dbt transforms it in 39 models, and a NestJS API serves a Next.js map. Airflow schedules the updates and GitHub Actions tests every change."
+          },
+          {
+            "heading": "The challenge: houses counted twice",
+            "text": "In the sales data, a house appears once for each use of its land. Its floor area was added up several times, and its price per m² divided accordingly: 17% of house sales were affected. After the fix, the median price in rural communes went from €1,329 to €1,649 per m². An automated test now checks this case."
+          },
+          {
+            "heading": "Results",
+            "items": [
+              "20.4 million rows processed in about 15 minutes",
+              "34,920 communes covered, 19,083 ranked",
+              "200+ automated tests"
+            ]
+          },
+          {
+            "heading": "Limits and next steps",
+            "text": "Prices mix houses and flats, and some areas do not publish all the data. Next step: a detailed map of amenities."
+          },
+          {
+            "heading": "Try it",
+            "text": "Online version: lighter national database on Neon, API on Render, app on Vercel. Guest access, no sign-up. The first load can take up to a minute while the free server wakes up."
+          },
+          "Started as a group school project, which I then took over, fixed and finished on my own."
+        ],
+        "fr": [
+          {
+            "heading": "Le problème",
+            "text": "Le prix au m² ne suffit pas pour choisir où acheter. Les autres informations utiles existent, mais elles sont dispersées entre plusieurs organismes publics."
+          },
+          {
+            "heading": "La solution",
+            "text": "ImmoMako réunit ces données par commune. L'utilisateur indique son budget, règle l'importance du prix, de la mixité sociale, des équipements et de la sécurité, puis obtient son propre classement sur une carte."
+          },
+          {
+            "heading": "Comment ça marche",
+            "text": "Sources publiques → Python → PostgreSQL → dbt → API → application. Des scripts Python chargent les données ouvertes (ventes immobilières DVF 2021–2025, revenus, taux de crédit de la Banque de France, équipements, statistiques de délinquance) dans PostgreSQL. dbt les transforme en 39 modèles, et une API NestJS alimente une carte Next.js. Airflow planifie les mises à jour et GitHub Actions teste chaque modification."
+          },
+          {
+            "heading": "Le défi : des maisons comptées deux fois",
+            "text": "Dans les données de ventes, une maison apparaît une fois pour chaque usage de son terrain. Sa surface était donc additionnée plusieurs fois, et son prix au m² divisé d'autant : 17 % des ventes de maisons étaient touchées. Après correction, le prix médian des communes rurales est passé de 1 329 à 1 649 € du m². Un test automatique vérifie maintenant ce cas."
+          },
+          {
+            "heading": "Résultats",
+            "items": [
+              "20,4 millions de lignes traitées en 15 minutes environ",
+              "34 920 communes couvertes, 19 083 classées",
+              "plus de 200 tests automatisés"
+            ]
+          },
+          {
+            "heading": "Limites et suite",
+            "text": "Les prix mélangent maisons et appartements, et certains territoires ne publient pas toutes les données. Prochaine étape : une carte détaillée des équipements."
+          },
+          {
+            "heading": "L'essayer",
+            "text": "Version en ligne : base nationale allégée sur Neon, API sur Render, application sur Vercel. Accès invité, sans inscription. Le premier chargement peut prendre jusqu'à une minute, le temps que le serveur gratuit se réveille."
+          },
+          "Parti d'un projet scolaire de groupe, que j'ai ensuite repris, corrigé et terminé seul."
+        ]
+      },
       "stack": [
         "Python",
         "SQL",
@@ -59,17 +99,27 @@
     },
     {
       "title": "PokéMako",
-      "description": "Python ETL loading ~1,025 Pokémon from PokéAPI into PostgreSQL, served by a cached FastAPI API.",
+      "description": {
+        "en": "Python ETL loading ~1,025 Pokémon from PokéAPI into PostgreSQL, served by a cached FastAPI API.",
+        "fr": "ETL Python qui charge environ 1 025 Pokémon de PokéAPI dans PostgreSQL, servis par une API FastAPI avec cache."
+      },
       "tags": [
         "Data Engineering",
         "All"
       ],
       "imgUrl": "/images/data-engineering.jpg",
-      "details": [
-        "Personal project, in progress.",
-        "A Python ETL loads ~1,025 Pokémon from PokéAPI into PostgreSQL, with automatic retries, idempotent upserts and schema migrations versioned with Alembic (SQLAlchemy).",
-        "A FastAPI API serves the data with a Redis cache. CI on GitHub Actions runs Ruff, pytest and SonarCloud."
-      ],
+      "details": {
+        "en": [
+          "Personal project, in progress.",
+          "A Python ETL loads ~1,025 Pokémon from PokéAPI into PostgreSQL, with automatic retries, idempotent upserts and schema migrations versioned with Alembic (SQLAlchemy).",
+          "A FastAPI API serves the data with a Redis cache. CI on GitHub Actions runs Ruff, pytest and SonarCloud."
+        ],
+        "fr": [
+          "Projet personnel, en cours.",
+          "Un ETL Python charge environ 1 025 Pokémon de PokéAPI dans PostgreSQL, avec relances automatiques, upserts idempotents et migrations de schéma versionnées avec Alembic (SQLAlchemy).",
+          "Une API FastAPI sert les données avec un cache Redis. La CI sur GitHub Actions lance Ruff, pytest et SonarCloud."
+        ]
+      },
       "stack": [
         "Python",
         "PostgreSQL",
@@ -82,18 +132,31 @@
       ]
     },
     {
-      "title": "Real-time crypto analytics",
-      "description": "Streaming pipeline ingesting and processing continuous crypto data with Kafka and Spark.",
+      "title": {
+        "en": "Real-time crypto analytics",
+        "fr": "Analyse temps réel de flux crypto"
+      },
+      "description": {
+        "en": "Streaming pipeline ingesting and processing continuous crypto data with Kafka and Spark.",
+        "fr": "Pipeline de streaming qui ingère et traite des données crypto en continu avec Kafka et Spark."
+      },
       "tags": [
         "Data Engineering",
         "All"
       ],
       "imgUrl": "/images/epitech.jpg",
-      "details": [
-        "Epitech project, built in a team of 3.",
-        "Producer / consumer architecture with Kafka and Spark Streaming, ingesting and processing continuous crypto data streams.",
-        "Python services, a FastAPI back end and a React front end, all run with Docker."
-      ],
+      "details": {
+        "en": [
+          "Epitech project, built in a team of 3.",
+          "Producer / consumer architecture with Kafka and Spark Streaming, ingesting and processing continuous crypto data streams.",
+          "Python services, a FastAPI back end and a React front end, all run with Docker."
+        ],
+        "fr": [
+          "Projet Epitech, réalisé en trinôme.",
+          "Architecture producer / consumer avec Kafka et Spark Streaming, pour ingérer et traiter des flux de données crypto en continu.",
+          "Services Python, back end FastAPI et front end React, le tout lancé avec Docker."
+        ]
+      },
       "stack": [
         "Kafka",
         "Spark Streaming",
@@ -105,7 +168,10 @@
     },
     {
       "title": "Portfolio",
-      "description": "My portfolio using SCSS and React",
+      "description": {
+        "en": "My portfolio using SCSS and React",
+        "fr": "Mon portfolio en React et SCSS"
+      },
       "tags": [
         "Fullstack",
         "All"
@@ -296,39 +362,76 @@
   },
   "abouts": [
     {
-      "title": "Data Engineer",
-      "description": "I enjoy designing the architecture around data and turning raw information into something reliable and ready to use. My quality control background makes me careful about data reliability, and I'm drawn to health and environmental challenges. Currently looking for a Data Engineer position.",
+      "title": {
+        "en": "Data Engineer",
+        "fr": "Data Engineer"
+      },
+      "description": {
+        "en": "I enjoy designing the architecture around data and turning raw information into something reliable and ready to use. My quality control background makes me careful about data reliability, and I'm drawn to health and environmental challenges. Currently looking for a Data Engineer position.",
+        "fr": "J'aime concevoir l'architecture autour des données et transformer une information brute en quelque chose de fiable et prêt à l'emploi. Mon passé en contrôle qualité me rend attentif à la fiabilité des données, et je suis attiré par les enjeux de santé et d'environnement. Je recherche actuellement un poste de Data Engineer."
+      },
       "imgUrl": "/images/data-engineering.jpg"
     },
     {
-      "title": "Software Architect & Application Developer (MSc), Epitech",
-      "description": "I graduated from Epitech with an MSc in Information Systems Architecture, specializing in Big Data and AI. Its project-based pedagogy started with an intense \"piscine\" covering code, project management and system administration.",
+      "title": {
+        "en": "Software Architect & Application Developer (MSc), Epitech",
+        "fr": "Architecte logiciel et développeur d'applications (MSc), Epitech"
+      },
+      "description": {
+        "en": "I graduated from Epitech with an MSc in Information Systems Architecture, specializing in Big Data and AI. Its project-based pedagogy started with an intense \"piscine\" covering code, project management and system administration.",
+        "fr": "Diplômé d'Epitech, j'ai obtenu un MSc en architecture des systèmes d'information, spécialisation Big Data et IA. Sa pédagogie par projets a commencé par une « piscine » intensive : code, gestion de projet et administration système."
+      },
       "imgUrl": "/images/epitech.jpg"
     },
     {
-      "title": "Fullstack Developer",
-      "description": "Fullstack development is where I started in tech, and I loved it. I enjoy working on both front end and back end, and I keep building for the pleasure of it.",
-      "imgUrl": "/images/b572de6716bffb14b3e24a2cfbe9cf09a1cb7367.png"
+      "title": {
+        "en": "Fullstack Developer",
+        "fr": "Développeur fullstack"
+      },
+      "description": {
+        "en": "Fullstack development is where I started in tech, and I loved it. I enjoy working on both front end and back end, and I keep building for the pleasure of it.",
+        "fr": "Le développement fullstack a été ma porte d'entrée dans la tech, et j'ai adoré. J'aime travailler aussi bien sur le front end que sur le back end, et je continue à développer pour le plaisir."
+      },
+      "imgUrl": "/images/b572de6716bffb14b3e24a2cfbe9cf09a1cb7367.jpg"
     },
     {
-      "title": "Chemist",
-      "description": "I started my career as a chemical engineer, trained at the ENCPB national school of science. While working, I took night classes at CNAM to earn my diploma.",
-      "imgUrl": "/images/293ff122a3fb7713843d86702f94cf8ead3663e4.png"
+      "title": {
+        "en": "Chemist",
+        "fr": "Chimiste"
+      },
+      "description": {
+        "en": "I started my career as a chemical engineer, trained at the ENCPB national school of science. While working, I took night classes at CNAM to earn my diploma.",
+        "fr": "J'ai commencé ma carrière comme ingénieur chimiste, formé à l'ENCPB, école nationale de chimie, physique et biologie. En parallèle de mon travail, j'ai suivi des cours du soir au CNAM pour obtenir mon diplôme."
+      },
+      "imgUrl": "/images/293ff122a3fb7713843d86702f94cf8ead3663e4.jpg"
     }
   ],
-  "aboutMe": [
-    "Science has always been my starting point, and data is where I now apply it. I love the logical, hands-on side of the job: handling data, securing it, organizing it and making it usable. I'd like to put these skills to work in health or the environment, where good data can make a real difference.",
-    "I speak English and Spanish fluently, with intermediate Italian and Portuguese, and I love learning languages and discovering cultures, so I travel whenever I can. I'm a fan of fantasy novels, manga, anime and theatre, and I unwind with video games, from Zelda to Tekken, or a good meal with friends.",
-    "Feel free to get in touch if you'd like to talk data, science or a good restaurant recommendation."
-  ],
+  "aboutMe": {
+    "en": [
+      "Science has always been my starting point, and data is where I now apply it. I love the logical, hands-on side of the job: handling data, securing it, organizing it and making it usable. I'd like to put these skills to work in health or the environment, where good data can make a real difference.",
+      "I speak English and Spanish fluently, with intermediate Italian and Portuguese, and I love learning languages and discovering cultures, so I travel whenever I can. I'm a fan of fantasy novels, manga, anime and theatre, and I unwind with video games, from Zelda to Tekken, or a good meal with friends.",
+      "Feel free to get in touch if you'd like to talk data, science or a good restaurant recommendation."
+    ],
+    "fr": [
+      "La science a toujours été mon point de départ, et c'est dans la data que je l'applique aujourd'hui. J'aime le côté logique et concret du métier : manipuler les données, les sécuriser, les organiser et les rendre exploitables. J'aimerais mettre ces compétences au service de la santé ou de l'environnement, où des données de qualité peuvent vraiment changer les choses.",
+      "Je parle couramment anglais et espagnol, j'ai un niveau intermédiaire en italien et en portugais, et j'adore apprendre des langues et découvrir d'autres cultures : je voyage dès que je peux. Fan de romans de fantasy, de manga, d'anime et de théâtre, je me détends avec des jeux vidéo, de Zelda à Tekken, ou autour d'un bon repas entre amis.",
+      "N'hésitez pas à me contacter pour parler data, science ou pour une bonne adresse de restaurant."
+    ]
+  },
   "experiences": [
     {
       "period": "2024 – 2026",
       "works": [
         {
-          "name": "Data Engineer & QA (Apprenticeship)",
+          "name": {
+            "en": "Data Engineer & QA (Apprenticeship)",
+            "fr": "Data Engineer et QA (alternance)"
+          },
           "company": "Partoo",
-          "desc": "Built an automated pipeline from Jira, GitHub and Google Sheets into BigQuery (Airbyte, dbt), exposed in Metabase dashboards. Ensured data reliability through SQL deduplication, dbt tests, fixes to incorrect dashboard metrics and versioned technical documentation. QA: wrote ~60 Gherkin tests and caught ~40 bugs before release across 5–6 epics, with automation in Robot Framework and Playwright."
+          "desc": {
+            "en": "Built an automated pipeline from Jira, GitHub and Google Sheets into BigQuery (Airbyte, dbt), exposed in Metabase dashboards. Ensured data reliability through SQL deduplication, dbt tests, fixes to incorrect dashboard metrics and versioned technical documentation. QA: wrote ~60 Gherkin tests and caught ~40 bugs before release across 5–6 epics, with automation in Robot Framework and Playwright.",
+            "fr": "Conception d'un pipeline automatisé de Jira, GitHub et Google Sheets vers BigQuery (Airbyte, dbt), exposé dans des tableaux de bord Metabase. Fiabilisation des données : dédoublonnage SQL, tests dbt, correction de métriques erronées et documentation technique versionnée. QA : environ 60 tests Gherkin rédigés et environ 40 bugs détectés avant mise en production sur 5 à 6 epics, avec automatisation sous Robot Framework et Playwright."
+          }
         }
       ]
     },
@@ -336,9 +439,15 @@
       "period": "2023 – 2026",
       "works": [
         {
-          "name": "MSc Software Architect & Application Developer (Bac +5, RNCP7), Big Data & AI specialization",
+          "name": {
+            "en": "MSc Software Architect & Application Developer (Bac +5, RNCP7), Big Data & AI specialization",
+            "fr": "MSc Architecte logiciel et développeur d'applications (Bac +5, RNCP7), spécialisation Big Data et IA"
+          },
           "company": "Epitech",
-          "desc": "Project-based learning; web and Java \"piscine\" bootcamps, system administration; project management."
+          "desc": {
+            "en": "Project-based learning; web and Java \"piscine\" bootcamps, system administration; project management.",
+            "fr": "Pédagogie par projets ; « piscines » web et Java, administration système ; gestion de projet."
+          }
         }
       ]
     },
@@ -346,9 +455,15 @@
       "period": "2022",
       "works": [
         {
-          "name": "Quality tech",
+          "name": {
+            "en": "Quality tech",
+            "fr": "Technicien qualité"
+          },
           "company": "Curium pharma",
-          "desc": "Here I ran tests on medicinal radioactive tracer, so I had to be very meticulous."
+          "desc": {
+            "en": "Here I ran tests on medicinal radioactive tracer, so I had to be very meticulous.",
+            "fr": "J'y réalisais des contrôles sur des traceurs radioactifs à usage médical, ce qui demandait une grande rigueur."
+          }
         }
       ]
     },
@@ -356,9 +471,15 @@
       "period": "2021",
       "works": [
         {
-          "name": "Quality tech",
+          "name": {
+            "en": "Quality tech",
+            "fr": "Technicien qualité"
+          },
           "company": "Pharma&Beauty",
-          "desc": "After COVID, I returned to my field and worked in a cosmetics lab where I had to develop a good critical eye and mind."
+          "desc": {
+            "en": "After COVID, I returned to my field and worked in a cosmetics lab where I had to develop a good critical eye and mind.",
+            "fr": "Après le COVID, je suis revenu à mon domaine dans un laboratoire de cosmétiques, où j'ai développé mon œil critique et mon esprit d'analyse."
+          }
         }
       ]
     },
@@ -366,9 +487,15 @@
       "period": "2020",
       "works": [
         {
-          "name": "Lab tech",
+          "name": {
+            "en": "Lab tech",
+            "fr": "Technicien de laboratoire"
+          },
           "company": "Biogroup",
-          "desc": "During the COVID pandemic I worked as a PCR analyst, which made me learn a lot about biology as I had to interpret the PCR tests I had run in order to determine the presence of the virus. It was a teamwork and rotating-shift job. Given the circumstances, there was a lot of work, so I got to learn how to work hard, fast and how to be precise to avoid contamination."
+          "desc": {
+            "en": "During the COVID pandemic I worked as a PCR analyst, which made me learn a lot about biology as I had to interpret the PCR tests I had run in order to determine the presence of the virus. It was a teamwork and rotating-shift job. Given the circumstances, there was a lot of work, so I got to learn how to work hard, fast and how to be precise to avoid contamination.",
+            "fr": "Pendant la pandémie de COVID, j'ai travaillé comme analyste PCR. J'ai beaucoup appris en biologie, car je devais interpréter les tests PCR que j'avais lancés pour déterminer la présence du virus. C'était un travail d'équipe, en horaires tournants. Vu les circonstances, la charge était importante : j'ai appris à travailler dur, vite, et avec précision pour éviter toute contamination."
+          }
         }
       ]
     },
@@ -376,9 +503,15 @@
       "period": "2018",
       "works": [
         {
-          "name": "Quality tech",
+          "name": {
+            "en": "Quality tech",
+            "fr": "Technicien qualité"
+          },
           "company": "PPG",
-          "desc": "At PPG I had the opportunity to formulate, control and improve aeronautical mastic sealant. I learned a lot about team working and organization as well as hard work, as I had to work by night and by day."
+          "desc": {
+            "en": "At PPG I had the opportunity to formulate, control and improve aeronautical mastic sealant. I learned a lot about team working and organization as well as hard work, as I had to work by night and by day.",
+            "fr": "Chez PPG, j'ai pu formuler, contrôler et améliorer des mastics pour l'aéronautique. J'ai beaucoup appris sur le travail en équipe, l'organisation et l'effort, en travaillant de jour comme de nuit."
+          }
         }
       ]
     },
@@ -386,9 +519,15 @@
       "period": "2017",
       "works": [
         {
-          "name": "Lab tech",
+          "name": {
+            "en": "Lab tech",
+            "fr": "Technicien de laboratoire"
+          },
           "company": "Eurofins",
-          "desc": "For my first employment as a lab tech, I had to run tests on building materials, looking for asbestos. It was a short experience which allowed me to improve my meticulousness."
+          "desc": {
+            "en": "For my first employment as a lab tech, I had to run tests on building materials, looking for asbestos. It was a short experience which allowed me to improve my meticulousness.",
+            "fr": "Pour mon premier poste de technicien de laboratoire, j'analysais des matériaux de construction à la recherche d'amiante. Une expérience courte qui m'a permis de gagner en rigueur."
+          }
         }
       ]
     },
@@ -396,9 +535,15 @@
       "period": "2015",
       "works": [
         {
-          "name": "R&D tech",
+          "name": {
+            "en": "R&D tech",
+            "fr": "Technicien R&D"
+          },
           "company": "La Martiniquaise",
-          "desc": "This was an internship I had during my studies as a chemist, where I could create spirits and run tests on them. I learned how to manage a project, to be autonomous and organized."
+          "desc": {
+            "en": "This was an internship I had during my studies as a chemist, where I could create spirits and run tests on them. I learned how to manage a project, to be autonomous and organized.",
+            "fr": "Stage réalisé pendant mes études de chimie, où j'ai pu créer des spiritueux et les analyser. J'y ai appris à mener un projet, à être autonome et organisé."
+          }
         }
       ]
     },
@@ -406,9 +551,15 @@
       "period": "2014",
       "works": [
         {
-          "name": "Scooper",
+          "name": {
+            "en": "Scooper",
+            "fr": "Vendeur glacier"
+          },
           "company": "Häagen-Dazs",
-          "desc": "Working at Häagen-Dazs for a summer, I learned to work with clients, to handle my stress and to work under pressure. As it was my first job, I learned a lot about responsibilities, punctuality and working with others."
+          "desc": {
+            "en": "Working at Häagen-Dazs for a summer, I learned to work with clients, to handle my stress and to work under pressure. As it was my first job, I learned a lot about responsibilities, punctuality and working with others.",
+            "fr": "En travaillant un été chez Häagen-Dazs, j'ai appris le contact client, la gestion du stress et le travail sous pression. C'était mon premier emploi : j'y ai beaucoup appris sur les responsabilités, la ponctualité et le travail en équipe."
+          }
         }
       ]
     }

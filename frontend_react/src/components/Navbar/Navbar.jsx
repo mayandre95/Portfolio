@@ -3,10 +3,33 @@ import { HiMenuAlt4, HiX } from 'react-icons/hi';
 import { motion } from 'framer-motion';
 
 import { images } from '../../constants';
+import { useLanguage } from '../../i18n';
 import './Navbar.scss';
+
+const SECTIONS = ['home', 'about', 'work', 'skills', 'contact'];
+
+const LanguageSwitch = () => {
+  const { lang, setLang, t } = useLanguage();
+  const next = lang === 'en' ? 'fr' : 'en';
+
+  return (
+    <button
+      type="button"
+      className="app__navbar-lang p-text"
+      onClick={() => setLang(next)}
+      aria-label={t.switchLanguage}
+      title={t.switchLanguage}
+    >
+      <span className={lang === 'en' ? 'is-active' : ''}>EN</span>
+      <span aria-hidden="true">/</span>
+      <span className={lang === 'fr' ? 'is-active' : ''}>FR</span>
+    </button>
+  );
+};
 
 const Navbar = () => {
   const [toggle, setToggle] = useState(false);
+  const { t } = useLanguage();
 
   return (
     <nav className="app__navbar">
@@ -14,13 +37,15 @@ const Navbar = () => {
         <img src={images.logoA} alt="logo" />
       </div>
       <ul className="app__navbar-links">
-        {['home', 'about', 'work', 'skills', 'contact'].map((item) => (
+        {SECTIONS.map((item) => (
           <li className="app__flex p-text" key={`link-${item}`}>
             <div />
-            <a href={`#${item}`}>{item}</a>
+            <a href={`#${item}`}>{t.nav[item]}</a>
           </li>
         ))}
       </ul>
+
+      <LanguageSwitch />
 
       <div className="app__navbar-menu">
         <HiMenuAlt4 onClick={() => setToggle(true)} />
@@ -32,10 +57,10 @@ const Navbar = () => {
           >
             <HiX onClick={() => setToggle(false)} />
             <ul>
-              {['home', 'about', 'work', 'skills', 'contact'].map((item) => (
+              {SECTIONS.map((item) => (
                 <li key={item}>
                   <a href={`#${item}`} onClick={() => setToggle(false)}>
-                    {item}
+                    {t.nav[item]}
                   </a>
                 </li>
               ))}

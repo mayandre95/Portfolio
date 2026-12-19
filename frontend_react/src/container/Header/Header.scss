@@ -47,8 +47,14 @@
     margin: 0 2rem;
   
     @media screen and (max-width: 1200px) {
-      width: 100%;
+      // 100% plus the left margin overflowed the screen on the right
+      width: calc(100% - 2rem);
       margin-right: 0rem;
+    }
+
+    @media screen and (max-width: 450px) {
+      width: 100%;
+      margin: 0;
     }
   }
   
@@ -59,28 +65,93 @@
     align-items: flex-end;
     flex-direction: column;
   
-    .badge-cmp,
-    .tag-cmp {
+    .badge-cmp {
       padding: 1rem 2rem;
       background: var(--white-color);
       border-radius: 15px;
       flex-direction: row;
       width: auto;
-  
+
       box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
     }
-  
-    .tag-cmp {
-      flex-direction: column;
-      margin-top: 3rem;
-  
-      p {
-        width: 100%;
-        text-transform: uppercase;
-        text-align: right;
+
+    .app__header-name {
+      text-align: left;
+      line-height: 1.15;
+      margin: 0.35rem 0;
+    }
+
+    .app__header-role {
+      color: var(--black-color);
+      font-weight: 500;
+    }
+
+    // Availability, with a small green dot
+    .app__header-status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+
+      &::before {
+        content: '';
+        width: 8px;
+        height: 8px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background-color: #2ecc71;
+        box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.2);
       }
     }
-  
+
+    // Stacked at the card's width on desktop and phones, side by side on tablets
+    .app__header-actions {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 3rem;
+
+      @media screen and (max-width: 1200px) {
+        align-self: flex-start;
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin-top: 2rem;
+      }
+
+      @media screen and (max-width: 450px) {
+        align-self: stretch;
+        flex-direction: column;
+      }
+    }
+
+    .app__header-btn {
+      padding: 1rem 2rem;
+      border-radius: 15px;
+      background-color: var(--secondary-color);
+      color: var(--white-color);
+      font-weight: 500;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease-in-out;
+
+      &:hover,
+      &:focus-visible {
+        box-shadow: 0 0 20px rgba(49, 59, 172, 0.45);
+      }
+
+      &.is-secondary {
+        background-color: var(--white-color);
+        color: var(--secondary-color);
+
+        &:hover,
+        &:focus-visible {
+          box-shadow: 0 0 20px rgba(49, 59, 172, 0.25);
+        }
+      }
+    }
+
     span {
       font-size: 2.5rem;
   
@@ -175,6 +246,11 @@
     align-items: flex-end;
     position: relative;
   
+    // The <picture> wrapper must not change the layout of the photo
+    .app__header-picture {
+      display: contents;
+    }
+
     img {
       width: 100%;
       object-fit: contain;
