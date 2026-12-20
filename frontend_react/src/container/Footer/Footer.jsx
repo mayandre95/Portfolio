@@ -13,6 +13,9 @@ const Footer = () => {
   const { lang, t } = useLanguage();
 
   const { name, email, message } = formData;
+  // Honeypot: hidden from people, but spam bots fill every field.
+  // Netlify drops any submission where it is filled (netlify-honeypot in index.html).
+  const [botField, setBotField] = useState('');
 
   const handleChangeInput = (e) => {
     const { name, value } = e.target;
@@ -33,13 +36,17 @@ const Footer = () => {
     }
 
     setError('');
+    if (botField) {
+      setIsFormSubmitted(true);
+      return;
+    }
     setLoading(true);
 
-    // Netlify Forms: the form is declared statically in public/index.html
+    // Netlify Forms: the form is declared statically in index.html
     fetch('/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({ 'form-name': 'contact', ...formData }).toString(),
+      body: new URLSearchParams({ 'form-name': 'contact', 'bot-field': botField, ...formData }).toString(),
     })
       .then((res) => {
         if (!res.ok) throw new Error(`Form submission failed: ${res.status}`);
@@ -78,6 +85,10 @@ const Footer = () => {
       </p>
       {!isFormSubmitted ? (
         <div className="app__footer-form app__flex">
+          <label className="app__footer-hp" aria-hidden="true">
+            Leave this field empty
+            <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" value={botField} onChange={(e) => setBotField(e.target.value)} />
+          </label>
           <div className="app__flex">
             <input className="p-text" type="text" placeholder={t.footer.name} name="name" value={name} onChange={handleChangeInput} />
           </div>
