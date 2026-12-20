@@ -12,7 +12,7 @@ const AppWrap = (Component, idName, classNames) => function HOC() {
         <Component />
 
         <div className="copyright">
-          <p className="p-text">© {new Date().getFullYear()} André</p>
+          <p className="p-text">© {new Date().getFullYear()} André Mayala</p>
           <p className="p-text">{t.rights}</p>
         </div>
       </div>

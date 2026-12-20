@@ -1,6 +1,6 @@
 #home {
     position: relative;
-    background: url("../../assets/bgIMG.png");
+    background: url("../../assets/bgIMG.webp");
     background-size: cover;
     background-position: center;
     background-repeat: repeat;
@@ -138,7 +138,7 @@
 
       &:hover,
       &:focus-visible {
-        box-shadow: 0 0 20px rgba(49, 59, 172, 0.45);
+        box-shadow: 0 0 20px rgba(11, 111, 148, 0.45);
       }
 
       &.is-secondary {
@@ -147,7 +147,7 @@
 
         &:hover,
         &:focus-visible {
-          box-shadow: 0 0 20px rgba(49, 59, 172, 0.25);
+          box-shadow: 0 0 20px rgba(11, 111, 148, 0.25);
         }
       }
     }

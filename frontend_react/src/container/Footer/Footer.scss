@@ -119,7 +119,7 @@
       cursor: pointer;
   
       &:hover {
-        background-color: #2430af;
+        background-color: #095a78;
       }
     }
   
@@ -143,4 +143,13 @@
   margin-top: 1rem;
   color: #c0392b !important;
   text-align: center;
+}
+
+// Spam trap: kept out of sight and out of the tab order (see Footer.jsx)
+.app__footer-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }

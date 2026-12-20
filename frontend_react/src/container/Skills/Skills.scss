@@ -72,15 +72,20 @@
     background-color: var(--secondary-color);
   
     font-weight: 500;
-    color: var(--white-color);
     margin: 2rem 1rem 0;
+
+    // .p-text sets a grey text colour: keep the label white on the button
+    &,
+    &.p-text {
+      color: var(--white-color);
+    }
     font-family: var(--font-base);
   
     transition: cubic-bezier(0.55, 0.085, 0.68, 0.53);
     cursor: pointer;
   
     &:hover {
-      background-color: #2430af;
+      background-color: #095a78;
     }
   
     &:focus-visible {

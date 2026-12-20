@@ -2,22 +2,38 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#edf2f8" />
     <meta
       name="description"
       content="André Mayala, data engineer in Paris (Python, SQL, dbt, Airflow, GCP): projects, experience and CV."
     />
-    <link rel="apple-touch-icon" href="/logo192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
     <title>André Mayala · Data Engineer</title>
+    <link rel="canonical" href="https://andre-mayala.netlify.app/" />
+    <!-- Link previews (LinkedIn, WhatsApp, Slack, X…): crawlers do not run JS, so these stay static -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://andre-mayala.netlify.app/" />
+    <meta property="og:title" content="André Mayala · Data Engineer" />
+    <meta property="og:description" content="Data engineer in Paris (Python, SQL, dbt, Airflow, GCP): projects, experience and CV." />
+    <meta property="og:image" content="https://andre-mayala.netlify.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="André Mayala, Data Engineer: Python, SQL, dbt, Airflow, GCP" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
     <!-- Static copy of the contact form so Netlify Forms detects it at deploy time -->
-    <form name="contact" data-netlify="true" hidden>
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="bot-field" />
       <input type="text" name="name" />
       <input type="email" name="email" />
       <textarea name="message"></textarea>
