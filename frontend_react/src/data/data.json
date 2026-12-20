@@ -169,8 +169,8 @@
     {
       "title": "Portfolio",
       "description": {
-        "en": "My portfolio using SCSS and React",
-        "fr": "Mon portfolio en React et SCSS"
+        "en": "This site: React and Vite, styled with SCSS, animated with Framer Motion, in English and French, deployed on Netlify.",
+        "fr": "Ce site : React et Vite, styles en SCSS, animations Framer Motion, en anglais et en français, déployé sur Netlify."
       },
       "tags": [
         "Fullstack",
