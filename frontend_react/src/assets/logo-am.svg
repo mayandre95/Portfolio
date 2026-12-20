@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 4 208 112">
+  <defs>
+    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="200" y2="10">
+      <stop offset="0.35" stop-color="#0B132B"/><stop offset="1" stop-color="#0E7FA8"/>
+    </linearGradient>
+    <linearGradient id="light" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="200" y2="10">
+      <stop offset="0" stop-color="#3A7BE0"/><stop offset="1" stop-color="#00C2E8"/>
+    </linearGradient>
+    <linearGradient id="liquid" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#2E6FD8"/><stop offset="1" stop-color="#00B4D8"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#ink)" d="M2 110 L41 10 H55 L94 110 Z"/>
+  <path fill="url(#liquid)" d="M32.4 74 Q40 68 48 74 T63.6 74 L73 94 Q75 98 70 98 H26 Q21 98 23 94 Z"/>
+  <path fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" d="M41 30 H55 M44 30 V50 L22.5 93 Q20.5 98.5 26 98.5 H70 Q75.5 98.5 73.5 93 L52 50 V30"/>
+  <path fill="url(#ink)" d="M102 110 V10 H126 L150 60 L174 10 H198 V110 H176 V52 L158 90 H142 L124 52 V110 Z"/>
+  <g stroke="#00B4D8" stroke-width="3" fill="none" stroke-linejoin="round">
+    <polyline points="62,62 92,46 122,66 141,70"/>
+    <polygon points="150,62 159,67 159,77 150,82 141,77 141,67" fill="#0B132B" stroke-width="3.4"/>
+    <line x1="159" y1="67" x2="178" y2="40"/>
+  </g>
+  <g fill="#00B4D8" stroke="#fff" stroke-width="2.4">
+    <circle cx="62" cy="62" r="5"/><circle cx="92" cy="46" r="6"/>
+    <circle cx="122" cy="66" r="5.5"/><circle cx="178" cy="40" r="6"/>
+  </g>
+</svg>

@@ -20,7 +20,7 @@ const strings = {
       me: <>About <span>Me</span></>,
     },
     work: {
-      title: <>My Creative <span>Portfolio</span> Section</>,
+      title: <>My <span>Projects</span></>,
       filters: { 'Data Engineering': 'Data Engineering', Fullstack: 'Fullstack', All: 'All' },
       showDetails: 'show details',
       liveDemo: 'Live demo',

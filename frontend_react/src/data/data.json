@@ -12,7 +12,7 @@
       ],
       "projectLink": "https://immomako.vercel.app/",
       "codeLink": "https://github.com/mayandre95/ImmoMako",
-      "imgUrl": "/images/immomako.png",
+      "imgUrl": "/images/immomako.webp",
       "details": {
         "en": [
           {
@@ -107,7 +107,7 @@
         "Data Engineering",
         "All"
       ],
-      "imgUrl": "/images/data-engineering.jpg",
+      "imgUrl": "/images/data-engineering.webp",
       "details": {
         "en": [
           "Personal project, in progress.",
@@ -176,7 +176,7 @@
         "Fullstack",
         "All"
       ],
-      "imgUrl": "/images/90d71de50f2c6659156500e7a4d76a618e1fcd63.png"
+      "imgUrl": "/images/portfolio.webp"
     }
   ],
   "skills": {
@@ -370,7 +370,7 @@
         "en": "I enjoy designing the architecture around data and turning raw information into something reliable and ready to use. My quality control background makes me careful about data reliability, and I'm drawn to health and environmental challenges. Currently looking for a Data Engineer position.",
         "fr": "J'aime concevoir l'architecture autour des données et transformer une information brute en quelque chose de fiable et prêt à l'emploi. Mon passé en contrôle qualité me rend attentif à la fiabilité des données, et je suis attiré par les enjeux de santé et d'environnement. Je recherche actuellement un poste de Data Engineer."
       },
-      "imgUrl": "/images/data-engineering.jpg"
+      "imgUrl": "/images/data-engineering.webp"
     },
     {
       "title": {
