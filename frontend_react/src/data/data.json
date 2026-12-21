@@ -137,32 +137,35 @@
         "fr": "Analyse temps réel de flux crypto"
       },
       "description": {
-        "en": "Streaming pipeline ingesting and processing continuous crypto data with Kafka and Spark.",
-        "fr": "Pipeline de streaming qui ingère et traite des données crypto en continu avec Kafka et Spark."
+        "en": "Kafka streaming pipeline: Binance trades aggregated into one-minute candles in about a second, with no loss or duplicates after a crash.",
+        "fr": "Pipeline de streaming Kafka : transactions Binance agrégées en bougies d'une minute en une seconde environ, sans perte ni doublon après une panne."
       },
       "tags": [
         "Data Engineering",
         "All"
       ],
+      "codeLink": "https://github.com/mayandre95/CryptoMako",
       "imgUrl": "/images/epitech.jpg",
       "details": {
         "en": [
-          "Epitech project, built in a team of 3.",
-          "Producer / consumer architecture with Kafka and Spark Streaming, ingesting and processing continuous crypto data streams.",
-          "Python services, a FastAPI back end and a React front end, all run with Docker."
+          "Epitech project built in a team of three, where I handled the architecture, Docker and the databases. I then took it over on my own to go further on streaming and reliability.",
+          "Binance trades arrive continuously over WebSocket into Kafka. A Python consumer aggregates them into one-minute candles in PostgreSQL, 0.2 to 1.3 seconds after the trade. In parallel, crypto news articles are collected, their tone is measured, then compared with price changes using dbt.",
+          "Reliability: at-least-once delivery with idempotent writes. After the consumer is stopped abruptly, no trade is lost or counted twice. Invalid messages go to a dead letter queue, and consumer lag is monitored continuously.",
+          "Streamlit dashboard with live prices and pipeline health. 56 tests, including tests against a real PostgreSQL database, plus dbt tests, run by GitHub Actions on every push. Everything starts with Docker Compose."
         ],
         "fr": [
-          "Projet Epitech, réalisé en trinôme.",
-          "Architecture producer / consumer avec Kafka et Spark Streaming, pour ingérer et traiter des flux de données crypto en continu.",
-          "Services Python, back end FastAPI et front end React, le tout lancé avec Docker."
+          "Projet Epitech réalisé en trinôme, où je me suis occupé de l'architecture, de Docker et des bases de données. Je l'ai ensuite repris seul pour approfondir la partie streaming et la fiabilité.",
+          "Les transactions Binance arrivent en continu par WebSocket dans Kafka. Un consumer Python les agrège en bougies d'une minute dans PostgreSQL, 0,2 à 1,3 seconde après la transaction. En parallèle, des articles de presse crypto sont collectés, leur ton est mesuré, puis rapproché de l'évolution des prix avec dbt.",
+          "Fiabilité : livraison at-least-once avec des écritures idempotentes. Après un arrêt brutal du consumer, aucune transaction n'est perdue ni comptée deux fois. Les messages invalides partent dans une dead letter queue, et le retard des consumers est surveillé en continu.",
+          "Dashboard Streamlit avec les prix en direct et la santé du pipeline. 56 tests, dont des tests sur un vrai PostgreSQL, et tests dbt, exécutés par GitHub Actions à chaque push. Le tout se lance avec Docker Compose."
         ]
       },
       "stack": [
         "Kafka",
-        "Spark Streaming",
         "Python",
-        "FastAPI",
-        "React",
+        "PostgreSQL",
+        "dbt",
+        "Streamlit",
         "Docker"
       ]
     },
